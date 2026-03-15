@@ -1,0 +1,41 @@
+{
+  "name": "Elite Web SEO DUVI",
+  "short_name": "Elite SEO",
+  "description": "AI-powered SEO suite for WordPress — AdSense, competitive intelligence & keyword optimization",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050a14",
+  "theme_color": "#00d4aa",
+  "lang": "es",
+  "categories": ["productivity", "business", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "360° Audit",
+      "short_name": "Audit",
+      "url": "./index.html",
+      "icons": [{ "src": "./icon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Chat",
+      "short_name": "Chat",
+      "url": "./index.html",
+      "icons": [{ "src": "./icon.png", "sizes": "192x192" }]
+    }
+  ]
+}

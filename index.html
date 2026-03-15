@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>Elite Web SEO · DUVI</title>
+<link rel="manifest" href="./manifest.json"/>
+<meta name="theme-color" content="#00d4aa"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Elite SEO DUVI"/>
+<link rel="apple-touch-icon" href="./icon.png"/>
+<link rel="icon" type="image/png" href="./icon.png"/>
+<link rel="shortcut icon" href="./icon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050a14;--bg2:#0a1628;--bg3:#0f1e35;--gl:rgba(255,255,255,.04);
+  --bo:rgba(255,255,255,.08);--bo2:rgba(255,255,255,.14);
+  --tx:#e2e8f0;--tx2:#94a3b8;--tx3:#4a5568;
+  --ac:#00d4aa;--ac2:#00b896;--ac3:#7aefda;
+  --blue:#3b82f6;--purple:#8b5cf6;--red:#ef4444;--amber:#f59e0b;--rose:#f43f5e;
+  --glow:0 0 20px rgba(0,212,170,.3);
+  --fn:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace;
+  --r:12px;--rsm:8px;--rlg:20px;
+  --topbar:56px;--sidebar:240px;
+}
+[data-theme="light"]{
+  --bg:#f0f4f8;--bg2:#ffffff;--bg3:#e8edf3;--gl:rgba(0,0,0,.03);
+  --bo:rgba(0,0,0,.1);--bo2:rgba(0,0,0,.18);
+  --tx:#0f172a;--tx2:#475569;--tx3:#94a3b8;
+  --ac:#007a63;--ac2:#006a55;--ac3:#009e80;
+}
+[data-theme="digital"]{
+  --bg:#eef2f7;--bg2:#ffffff;--bg3:#e4eaf2;--gl:rgba(0,0,0,.02);
+  --bo:rgba(0,0,0,.08);--bo2:rgba(0,0,0,.15);
+  --tx:#1e293b;--tx2:#475569;--tx3:#94a3b8;
+  --ac:#059669;--ac2:#047857;--ac3:#10b981;
+}
+html,body{height:100%;overflow:hidden;font-family:var(--fb);background:var(--bg);color:var(--tx)}
+#app{display:flex;flex-direction:column;height:100dvh}
+/* ── TOPBAR ── */
+#topbar{height:var(--topbar);flex-shrink:0;background:var(--bg2);border-bottom:1px solid var(--bo);
+  display:flex;align-items:center;padding:0 10px;gap:8px;z-index:100;position:relative;overflow:hidden}
+.tb-desktop-only{display:flex;align-items:center;gap:4px}
+#tb-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:4px}
+#tb-logo svg{width:34px;height:34px;flex-shrink:0}
+#tb-logo-text{font-family:var(--fn);font-weight:800;font-size:.9rem;line-height:1.1;color:var(--tx)}
+#tb-logo-text span{display:block;font-size:.55rem;font-weight:400;color:var(--ac);font-family:var(--fm);letter-spacing:.05em}
+#tb-pomodoro{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--bo);
+  border-radius:100px;padding:4px 10px;font-family:var(--fm);font-size:.7rem;color:var(--tx)}
+#tb-pomodoro .pom-time{font-weight:700;min-width:42px;color:var(--ac)}
+.pom-btn{background:none;border:none;cursor:pointer;color:var(--tx2);padding:2px;display:flex;align-items:center;border-radius:4px}
+.pom-btn:hover{background:var(--bo);color:var(--tx)}
+#tb-flex{flex:1}
+#tb-agent-btn{display:flex;align-items:center;gap:6px;background:var(--ac);color:#000;
+  border:none;cursor:pointer;border-radius:100px;padding:6px 14px;font-family:var(--fb);font-size:.72rem;font-weight:600;
+  transition:all .2s;box-shadow:0 0 16px rgba(0,212,170,.3)}
+#tb-agent-btn:hover{background:var(--ac3);transform:scale(1.03)}
+.tb-icon-btn{background:none;border:none;cursor:pointer;color:var(--tx2);padding:6px;border-radius:var(--rsm);transition:all .15s;display:flex}
+.tb-icon-btn:hover{background:var(--bo);color:var(--tx)}
+.tb-icon-btn.active{background:var(--ac);color:#000}
+/* ── LAYOUT ── */
+#main-layout{display:flex;flex:1;overflow:hidden}
+/* ── SIDEBAR ── */
+#sidebar{width:var(--sidebar);flex-shrink:0;background:var(--bg2);border-right:1px solid var(--bo);
+  display:flex;flex-direction:column;overflow-y:auto;transition:transform .3s}
+.nav-section-label{font-family:var(--fm);font-size:.52rem;font-weight:700;color:var(--tx3);
+  letter-spacing:.12em;text-transform:uppercase;padding:16px 16px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;
+  border-radius:var(--rsm);margin:1px 8px;font-size:.8rem;font-weight:500;color:var(--tx2);
+  transition:all .15s;border:1px solid transparent}
+.nav-item:hover{background:var(--gl);color:var(--tx)}
+.nav-item.active{background:linear-gradient(135deg,rgba(0,212,170,.15),rgba(0,212,170,.05));
+  border-color:rgba(0,212,170,.25);color:var(--ac)}
+.nav-item svg{width:16px;height:16px;flex-shrink:0}
+.nav-item .nav-badge{margin-left:auto;background:var(--ac);color:#000;font-size:.45rem;font-family:var(--fm);
+  font-weight:700;padding:1px 5px;border-radius:100px;letter-spacing:.05em}
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--bo);font-size:.62rem;color:var(--tx3)}
+.sidebar-footer a{color:var(--ac);text-decoration:none}
+.sidebar-footer a:hover{text-decoration:underline}
+/* ── CONTENT ── */
+#content{flex:1;overflow-y:auto;background:var(--bg)}
+/* ── VIEWS ── */
+.view{display:none;padding:24px;max-width:1100px;margin:0 auto}
+.view.active{display:block}
+.page-title{font-family:var(--fn);font-size:1.6rem;font-weight:800;color:var(--tx);margin-bottom:4px}
+.page-sub{font-size:.8rem;color:var(--tx2);margin-bottom:24px}
+/* ── CARDS ── */
+.card{background:var(--bg2);border:1px solid var(--bo);border-radius:var(--rlg);padding:20px}
+.card-title{font-family:var(--fn);font-size:.95rem;font-weight:700;color:var(--tx);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px}
+.card-title svg{color:var(--ac)}
+/* ── GRID ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr}}
+/* ── FORMS ── */
+.inp{width:100%;background:var(--bg3);border:1px solid var(--bo);border-radius:var(--rsm);
+  padding:9px 12px;font-family:var(--fb);font-size:.78rem;color:var(--tx);outline:none;transition:border .15s}
+.inp:focus{border-color:var(--ac)}
+.inp::placeholder{color:var(--tx3)}
+textarea.inp{resize:vertical;min-height:80px}
+label{display:block;font-size:.72rem;font-weight:600;color:var(--tx2);margin-bottom:5px}
+.fg{margin-bottom:12px}
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--rsm);
+  border:1px solid var(--bo);background:var(--gl);font-family:var(--fb);font-size:.76rem;
+  font-weight:600;color:var(--tx);cursor:pointer;transition:all .15s}
+.btn:hover{background:var(--bo);color:var(--tx)}
+.btn.bp{background:var(--ac);color:#000;border-color:transparent;box-shadow:0 0 16px rgba(0,212,170,.25)}
+.btn.bp:hover{background:var(--ac3);box-shadow:0 0 24px rgba(0,212,170,.4)}
+.btn.bl{background:var(--blue);color:#fff;border-color:transparent}
+.btn.bl:hover{filter:brightness(1.1)}
+.btn.br{background:var(--red);color:#fff;border-color:transparent}
+.btn.bsm{padding:5px 10px;font-size:.68rem}
+/* ── CHIPS ── */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:var(--gl);
+  border:1px solid var(--bo);border-radius:100px;font-size:.68rem;font-weight:600;color:var(--tx2);
+  cursor:pointer;transition:all .15s}
+.chip:hover,.chip.on{background:var(--ac);color:#000;border-color:transparent}
+/* ── PANEL ── */
+.panel{background:var(--bg2);border:1px solid var(--bo);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.panel-title{font-family:var(--fn);font-size:.78rem;font-weight:700;color:var(--ac);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+/* ── TOGGLE ── */
+.toggle{position:relative;width:40px;height:22px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:var(--bo2);border-radius:100px;cursor:pointer;transition:.25s}
+.toggle input:checked~.toggle-track{background:var(--ac)}
+.toggle-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.25s;pointer-events:none}
+.toggle input:checked~.toggle-track .toggle-knob{transform:translateX(18px)}
+/* ── STAT CARD ── */
+.stat-card{background:var(--bg2);border:1px solid var(--bo);border-radius:var(--r);padding:16px;text-align:center}
+.stat-num{font-family:var(--fm);font-size:1.6rem;font-weight:700;color:var(--ac)}
+.stat-lbl{font-size:.62rem;color:var(--tx3);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+/* ── CHAT PANEL ── */
+#chat-panel{position:fixed;bottom:70px;right:16px;width:360px;height:500px;
+  background:var(--bg2);border:1px solid var(--bo);border-radius:var(--rlg);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:500;display:none;flex-direction:column;overflow:hidden}
+#chat-panel.open{display:flex}
+#chat-header{background:linear-gradient(135deg,var(--ac),var(--blue));padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;cursor:grab}
+#chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{max-width:82%;padding:10px 13px;border-radius:var(--r);font-size:.76rem;line-height:1.5}
+.chat-msg.user{background:var(--ac);color:#000;align-self:flex-end;border-radius:var(--r) var(--r) 4px var(--r)}
+.chat-msg.bot{background:var(--bg3);color:var(--tx);align-self:flex-start;border-radius:var(--r) var(--r) var(--r) 4px;border:1px solid var(--bo)}
+#chat-input-row{padding:10px;border-top:1px solid var(--bo);display:flex;gap:6px}
+/* ── ADMIN MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:800;
+  align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--bo2);border-radius:var(--rlg);
+  padding:24px;width:90%;max-width:420px;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.modal-title{font-family:var(--fn);font-size:1.1rem;font-weight:800;color:var(--tx);margin-bottom:16px}
+/* ── RSS FEED ── */
+.rss-item{padding:12px 0;border-bottom:1px solid var(--bo)}
+.rss-item:last-child{border-bottom:none}
+.rss-item a{color:var(--tx);font-weight:600;font-size:.78rem;text-decoration:none;display:block;margin-bottom:4px;line-height:1.4}
+.rss-item a:hover{color:var(--ac)}
+.rss-meta{font-size:.6rem;color:var(--tx3);font-family:var(--fm)}
+/* ── NOTE/FOLDER CARDS ── */
+.note-card{background:var(--bg2);border:1px solid var(--bo);border-radius:var(--r);padding:14px;
+  cursor:pointer;transition:all .15s;position:relative}
+.note-card:hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,212,170,.1)}
+.folder-card{background:var(--bg3);border:1px solid var(--bo);border-radius:var(--r);padding:14px;
+  cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:10px}
+.folder-card:hover{border-color:var(--ac)}
+/* ── LAB ── */
+#lab-section{display:none}
+#lab-section.unlocked{display:block}
+/* ── BIBLIO ── */
+.biblio-card{background:var(--bg2);border:1px solid var(--bo);border-radius:var(--r);padding:12px}
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bo2);border-radius:4px}
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(0,212,170,.2)}50%{box-shadow:0 0 30px rgba(0,212,170,.5)}}
+.animate-in{animation:fadeIn .25s ease}
+.pulse{animation:pulse 1.5s infinite}
+/* ── MOBILE SIDEBAR ── */
+#sidebar-toggle{display:none}
+@media(max-width:768px){
+  #sidebar{position:fixed;top:0;bottom:0;left:0;z-index:200;transform:translateX(-100%);width:220px}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-toggle{display:flex}
+  .view{padding:12px}
+  .tb-desktop-only{display:none!important}
+  #tb-logo-text{display:none}
+  #tb-pomodoro .pom-time{min-width:36px}
+  #admin-badge{display:none!important}
+}
+/* ── SPINNER ── */
+.spinner{width:18px;height:18px;border:2px solid var(--bo);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ── TAG ── */
+.tag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:.6rem;font-weight:700;font-family:var(--fm);background:rgba(0,212,170,.15);color:var(--ac);border:1px solid rgba(0,212,170,.25)}
+.tag.blue{background:rgba(59,130,246,.15);color:var(--blue);border-color:rgba(59,130,246,.25)}
+.tag.red{background:rgba(239,68,68,.15);color:var(--red);border-color:rgba(239,68,68,.25)}
+.tag.amber{background:rgba(245,158,11,.15);color:var(--amber);border-color:rgba(245,158,11,.25)}
+/* ── ADMIN BADGE ── */
+#admin-badge{display:none;background:linear-gradient(135deg,var(--amber),var(--rose));color:#000;
+  font-family:var(--fm);font-size:.5rem;font-weight:700;padding:1px 6px;border-radius:100px;letter-spacing:.05em}
+#admin-badge.visible{display:inline-flex;align-items:center;gap:3px}
+/* ── SEO SCORE ── */
+.score-ring{position:relative;width:80px;height:80px;flex-shrink:0}
+.score-ring svg{transform:rotate(-90deg)}
+.score-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-size:1.1rem;font-weight:700;color:var(--tx)}
+/* ── URL ITEM ── */
+.url-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg3);
+  border-radius:var(--rsm);margin-bottom:6px;border:1px solid var(--bo)}
+.url-favicon{width:20px;height:20px;border-radius:4px;background:var(--bo2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem}
+/* ── DASHBOARD CARDS ── */
+.dash-card{background:var(--bg2);border:1px solid var(--bo);border-radius:var(--rlg);padding:22px;
+  cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.dash-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(0,212,170,.04));pointer-events:none}
+.dash-card:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,212,170,.12)}
+.dash-card .dc-icon{width:44px;height:44px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1.3rem}
+.dash-card .dc-title{font-family:var(--fn);font-size:1rem;font-weight:700;color:var(--tx);margin-bottom:6px}
+.dash-card .dc-desc{font-size:.72rem;color:var(--tx2);line-height:1.5}
+/* ── HERO ── */
+#hero-gradient{background:linear-gradient(135deg,rgba(0,212,170,.06) 0%,rgba(59,130,246,.04) 50%,transparent 100%);
+  border-radius:var(--rlg);padding:32px;margin-bottom:28px;border:1px solid var(--bo);text-align:center;position:relative;overflow:hidden}
+#hero-gradient::before{content:'';position:absolute;top:-40%;left:-20%;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(0,212,170,.1),transparent 70%);pointer-events:none}
+.hero-title{font-family:var(--fn);font-size:2.2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--ac),var(--blue));-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:10px}
+.hero-sub{font-size:.85rem;color:var(--tx2);max-width:560px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <button class="tb-icon-btn" id="sidebar-toggle" onclick="toggleSidebar()" style="display:none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a id="tb-logo" href="#" onclick="showView('dashboard');return false">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00d4aa"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 5 L90 27.5 V72.5 L50 95 L10 72.5 V27.5 Z" stroke="url(#lg1)" stroke-width="3" fill="rgba(0,212,170,.07)"/>
+        <path d="M40 35 H60 M40 50 H55 M40 65 H60 M40 35 V65" stroke="white" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="72" cy="28" r="8" fill="#00d4aa" opacity=".8"/>
+      </svg>
+      <div id="tb-logo-text">Elite Web SEO<span>DUVI · AI Suite</span></div>
+    </a>
+    <!-- Pomodoro -->
+    <div id="tb-pomodoro">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="pom-time" id="pom-display">25:00</span>
+      <span id="pom-mode" style="font-size:.55rem;color:var(--tx3)">WORK</span>
+      <button class="pom-btn" onclick="pomToggle()" id="pom-btn" title="Start">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </button>
+      <button class="pom-btn" onclick="pomReset()" title="Reset">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.6"/></svg>
+      </button>
+    </div>
+    <div id="tb-flex"></div>
+    <span id="admin-badge">⚡ ADMIN</span>
+    <!-- Lang + Theme (desktop only) -->
+    <div class="tb-desktop-only">
+      <button class="chip bsm" id="lb-en" onclick="setLang('en')" style="padding:3px 8px;font-size:.6rem">EN</button>
+      <button class="chip bsm on" id="lb-es" onclick="setLang('es')" style="padding:3px 8px;font-size:.6rem">ES</button>
+      <button class="chip bsm" id="lb-zh" onclick="setLang('zh')" style="padding:3px 8px;font-size:.6rem">中文</button>
+      <button class="chip bsm" id="lb-fil" onclick="setLang('fil')" style="padding:3px 8px;font-size:.6rem">FIL</button>
+      <button class="chip bsm" id="lb-hi" onclick="setLang('hi')" style="padding:3px 8px;font-size:.6rem">हिन्दी</button>
+      <button class="chip bsm" id="lb-ru" onclick="setLang('ru')" style="padding:3px 8px;font-size:.6rem">RU</button>
+      <button class="chip bsm" id="lb-ms" onclick="setLang('ms')" style="padding:3px 8px;font-size:.6rem">MY</button>
+      <button class="chip bsm" id="lb-ar" onclick="setLang('ar')" style="padding:3px 8px;font-size:.6rem">AR</button>
+    </div>
+    <div class="tb-desktop-only">
+      <button class="tb-icon-btn active" id="th-dark" onclick="setTheme('dark')" title="Dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="tb-icon-btn" id="th-light" onclick="setTheme('light')" title="Light">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="tb-icon-btn" id="th-digital" onclick="setTheme('digital')" title="Digital">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </button>
+    </div>
+    <!-- AI Chat -->
+    <button id="tb-agent-btn" onclick="toggleChat()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a7 7 0 0 1 7 7c0 3.5-2 6.5-5 7.5V18h-4v-1.5C7 15.5 5 12.5 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+      <span id="agent-btn-label">AI Agent</span>
+    </button>
+    <!-- Settings -->
+    <button class="tb-icon-btn" onclick="showView('settings')" title="Settings">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+
+  <div id="main-layout">
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+      <div class="nav-section-label" data-i18n="nav_general">General</div>
+      <div class="nav-item active" onclick="showView('dashboard')" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span data-i18n="nav_dashboard">Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showView('notes')" id="nav-notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span data-i18n="nav_notes">Notes</span>
+      </div>
+      <div class="nav-item" onclick="showView('links')" id="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span data-i18n="nav_links">Links</span>
+      </div>
+      <div class="nav-section-label" data-i18n="nav_seo">SEO Tools</div>
+      <div class="nav-item" onclick="showView('audit')" id="nav-audit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span data-i18n="nav_audit">360° Audit</span>
+      </div>
+      <div class="nav-item" onclick="showView('titles')" id="nav-titles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <span data-i18n="nav_titles">Title Optimizer</span>
+      </div>
+      <div class="nav-item" onclick="showView('competitor')" id="nav-competitor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        <span data-i18n="nav_competitor">Competitor Clash</span>
+      </div>
+      <div class="nav-item" onclick="showView('extras')" id="nav-extras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span data-i18n="nav_extras">Elite Tools</span>
+      </div>
+      <div class="nav-section-label" data-i18n="nav_content">Content</div>
+      <div class="nav-item" onclick="showView('rss')" id="nav-rss">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1" fill="currentColor"/></svg>
+        <span data-i18n="nav_rss">RSS News</span>
+      </div>
+      <!-- Lab (admin locked) -->
+      <div class="nav-item" onclick="showView('lab')" id="nav-lab" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11l-5 4h14l-5-4V3"/></svg>
+        <span>Lab <span class="nav-badge">ADMIN</span></span>
+      </div>
+      <div class="nav-section-label" data-i18n="nav_history">History</div>
+      <div class="nav-item" onclick="showView('history')" id="nav-history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span data-i18n="nav_history">Recent</span>
+      </div>
+      <div class="nav-item" onclick="showView('troubleshooter')" id="nav-troubleshooter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Troubleshooter</span>
+      </div>
+      <div class="nav-item" onclick="showView('manual')" id="nav-manual">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Manual</span>
+      </div>
+      <!-- Admin-only section (hidden until key entered) -->
+      <div id="admin-nav-section" style="display:none">
+        <div class="nav-section-label" style="color:var(--amber)">⚡ Admin Tools</div>
+        <div class="nav-item" onclick="showView('invoicing')" id="nav-invoicing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Invoicing SEO</span>
+        </div>
+        <div class="nav-item" onclick="showView('content-cal')" id="nav-content-cal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Content Calendar</span>
+        </div>
+        <div class="nav-item" onclick="showView('rank-tracker')" id="nav-rank-tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Rank Tracker</span>
+        </div>
+        <div class="nav-item" onclick="showView('backlinks')" id="nav-backlinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Backlink Analyzer</span>
+        </div>
+        <div class="nav-item" onclick="showView('adsense-calc')" id="nav-adsense-calc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>AdSense Revenue</span>
+        </div>
+        <div class="nav-item" onclick="showView('schema-mgr')" id="nav-schema-mgr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Schema Manager</span>
+        </div>
+      </div>
+      <!-- Settings nav item -->
+      <div class="nav-item" onclick="showView('settings')" id="nav-settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="nav_settings">Settings</span>
+      </div>
+      <!-- Mobile: Lang + Theme in sidebar -->
+      <div style="padding:10px 12px;border-top:1px solid var(--bo);margin-top:4px" id="sidebar-mobile-controls">
+        <div style="font-family:var(--fm);font-size:.5rem;color:var(--tx3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Language</div>
+        <div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="chip bsm" id="sb-lb-en" onclick="setLang('en')" style="padding:2px 7px;font-size:.58rem">EN</button>
+          <button class="chip bsm on" id="sb-lb-es" onclick="setLang('es')" style="padding:2px 7px;font-size:.58rem">ES</button>
+          <button class="chip bsm" id="sb-lb-zh" onclick="setLang('zh')" style="padding:2px 7px;font-size:.58rem">中</button>
+          <button class="chip bsm" id="sb-lb-fil" onclick="setLang('fil')" style="padding:2px 7px;font-size:.58rem">FIL</button>
+          <button class="chip bsm" id="sb-lb-hi" onclick="setLang('hi')" style="padding:2px 7px;font-size:.58rem">हि</button>
+          <button class="chip bsm" id="sb-lb-ru" onclick="setLang('ru')" style="padding:2px 7px;font-size:.58rem">RU</button>
+          <button class="chip bsm" id="sb-lb-ms" onclick="setLang('ms')" style="padding:2px 7px;font-size:.58rem">MY</button>
+          <button class="chip bsm" id="sb-lb-ar" onclick="setLang('ar')" style="padding:2px 7px;font-size:.58rem">ع</button>
+        </div>
+        <div style="font-family:var(--fm);font-size:.5rem;color:var(--tx3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Theme</div>
+        <div style="display:flex;gap:4px">
+          <button class="chip bsm" id="sb-th-dark" onclick="setTheme('dark')" style="padding:4px 10px;font-size:.62rem">🌙 Dark</button>
+          <button class="chip bsm" id="sb-th-light" onclick="setTheme('light')" style="padding:4px 10px;font-size:.62rem">☀️ Light</button>
+          <button class="chip bsm" id="sb-th-digital" onclick="setTheme('digital')" style="padding:4px 10px;font-size:.62rem">🖥 Digital</button>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div style="margin-bottom:6px">© 2026 Elite Web SEO DUVI</div>
+        <a href="https://www.linkedin.com/in/jaime-andrés-dueñas-vicuña" target="_blank" style="display:inline-flex;align-items:center;gap:5px;color:var(--ac);text-decoration:none">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#0077b5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          Jaime Andrés Dueñas V.
+        </a>
+        <a href="https://www.paypal.com/paypalme/texiduvi" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#009cde,#003087);color:#fff;padding:6px 12px;border-radius:20px;text-decoration:none;font-family:var(--fb);font-weight:700;font-size:.6rem;margin-top:8px;width:100%;justify-content:center;box-sizing:border-box">
+          ☕ Buy me a coffee · PayPal
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div id="content">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="view-dashboard" class="view active animate-in">
+        <div id="hero-gradient">
+          <div class="hero-title" data-i18n="hero_title">Dominate Your Niche</div>
+          <p class="hero-sub" data-i18n="hero_sub">The ultimate AI suite for WordPress SEO, AdSense maximization &amp; competitive intelligence.</p>
+          <!-- RSS Preview on dashboard (if enabled) -->
+          <div id="dash-rss-preview" style="display:none;margin-top:16px;text-align:left;max-width:600px;margin:16px auto 0"></div>
+        </div>
+        <!-- Dashboard Lab Widgets -->
+        <div id="dash-lab-widgets" style="display:none;margin-bottom:20px"></div>
+        <div class="grid-3">
+          <div class="dash-card" onclick="showView('audit')">
+            <div class="dc-icon" style="background:rgba(0,212,170,.1)">📊</div>
+            <div class="dc-title" data-i18n="nav_audit">360° Audit</div>
+            <div class="dc-desc" data-i18n="card_audit_desc">Deep technical analysis for AdSense approval &amp; SEO.</div>
+          </div>
+          <div class="dash-card" onclick="showView('titles')">
+            <div class="dc-icon" style="background:rgba(59,130,246,.1)">✍️</div>
+            <div class="dc-title" data-i18n="nav_titles">Title Optimizer</div>
+            <div class="dc-desc" data-i18n="card_title_desc">CTR-focused headlines &amp; meta descriptions.</div>
+          </div>
+          <div class="dash-card" onclick="showView('competitor')">
+            <div class="dc-icon" style="background:rgba(239,68,68,.1)">⚔️</div>
+            <div class="dc-title" data-i18n="nav_competitor">Competitor Clash</div>
+            <div class="dc-desc" data-i18n="card_comp_desc">Compare vs Giants &amp; find competitive gaps.</div>
+          </div>
+          <div class="dash-card" onclick="showView('notes')">
+            <div class="dc-icon" style="background:rgba(139,92,246,.1)">📝</div>
+            <div class="dc-title" data-i18n="nav_notes">Notes &amp; Folders</div>
+            <div class="dc-desc" data-i18n="card_notes_desc">Organize your research in folders &amp; notes.</div>
+          </div>
+          <div class="dash-card" onclick="showView('rss')">
+            <div class="dc-icon" style="background:rgba(245,158,11,.1)">📡</div>
+            <div class="dc-title" data-i18n="nav_rss">RSS News</div>
+            <div class="dc-desc" data-i18n="card_rss_desc">Live news feeds from top SEO &amp; tech sources.</div>
+          </div>
+          <div class="dash-card" onclick="showView('extras')">
+            <div class="dc-icon" style="background:rgba(244,63,94,.1)">💎</div>
+            <div class="dc-title" data-i18n="nav_extras">Elite Tools</div>
+            <div class="dc-desc" data-i18n="card_extras_desc">Schema, Voice Search, Cannibalization tools.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ NOTES ══ -->
+      <div id="view-notes" class="view animate-in">
+        <div class="page-title" data-i18n="nav_notes">Notes &amp; Folders</div>
+        <p class="page-sub" data-i18n="notes_sub">Organize your SEO research</p>
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+          <button class="btn bp" onclick="openNewFolderModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            <span data-i18n="btn_new_folder">New Folder</span>
+          </button>
+          <button class="btn" onclick="openNewNoteModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="btn_new_note">New Note</span>
+          </button>
+        </div>
+        <div id="folders-list" style="margin-bottom:16px"></div>
+        <div id="notes-list"></div>
+      </div>
+
+      <!-- ══ LINKS ══ -->
+      <div id="view-links" class="view animate-in">
+        <div class="page-title" data-i18n="nav_links">Link Manager</div>
+        <p class="page-sub" data-i18n="links_sub">Save &amp; organize important URLs</p>
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+          <input class="inp" id="link-url-inp" placeholder="https://..." style="flex:1;min-width:200px"/>
+          <input class="inp" id="link-name-inp" placeholder="Label..." style="width:160px"/>
+          <button class="btn bp" onclick="addLink()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="btn_add">Add</span>
+          </button>
+        </div>
+        <div id="links-list"></div>
+      </div>
+
+      <!-- ══ AUDIT ══ -->
+      <div id="view-audit" class="view animate-in">
+        <div class="page-title" data-i18n="nav_audit">360° Site Audit</div>
+        <p class="page-sub" data-i18n="audit_sub">Deep technical analysis powered by AI</p>
+        <div class="panel">
+          <div class="fg">
+            <label data-i18n="lbl_url">Website URL</label>
+            <div style="display:flex;gap:8px">
+              <input class="inp" id="audit-url" placeholder="https://yoursite.com" style="flex:1"/>
+              <button class="btn bp" onclick="runAudit()" id="audit-btn">
+                <span data-i18n="btn_analyze">Analyze</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="audit-results"></div>
+      </div>
+
+      <!-- ══ TITLES ══ -->
+      <div id="view-titles" class="view animate-in">
+        <div class="page-title" data-i18n="nav_titles">Title &amp; Meta Optimizer</div>
+        <p class="page-sub" data-i18n="titles_sub">Generate CTR-focused headlines with AI</p>
+        <div class="panel">
+          <div class="fg">
+            <label data-i18n="lbl_topic">Topic / Current Title</label>
+            <textarea class="inp" id="title-topic" rows="3" placeholder="e.g. Best WordPress SEO plugins for beginners 2024..."></textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn bp" onclick="optimizeTitles()" id="title-btn"><span data-i18n="btn_generate">Generate</span></button>
+            <select class="inp" id="title-lang-sel" style="width:130px">
+              <option value="en">English</option>
+              <option value="es" selected>Español</option>
+              <option value="zh">中文</option>
+            </select>
+          </div>
+        </div>
+        <div id="title-results"></div>
+      </div>
+
+      <!-- ══ COMPETITOR ══ -->
+      <div id="view-competitor" class="view animate-in">
+        <div class="page-title" data-i18n="nav_competitor">Competitor Clash</div>
+        <p class="page-sub" data-i18n="comp_sub">Compare your site against industry giants</p>
+        <div class="panel">
+          <div class="grid-2">
+            <div class="fg">
+              <label data-i18n="lbl_your_url">Your URL</label>
+              <input class="inp" id="comp-url" placeholder="https://yoursite.com"/>
+            </div>
+            <div class="fg">
+              <label data-i18n="lbl_niche">Niche / Industry</label>
+              <input class="inp" id="comp-niche" placeholder="e.g. WordPress SEO, Tech Blog..."/>
+            </div>
+          </div>
+          <button class="btn bp" onclick="runCompetitor()" id="comp-btn"><span data-i18n="btn_analyze">Analyze</span></button>
+        </div>
+        <div id="comp-results"></div>
+      </div>
+
+      <!-- ══ EXTRAS ══ -->
+      <div id="view-extras" class="view animate-in">
+        <div class="page-title" data-i18n="nav_extras">Elite Tools</div>
+        <p class="page-sub" data-i18n="extras_sub">Schema, Voice Search &amp; Cannibalization</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="chip on" onclick="showExtraTab('schema')" id="etab-schema">🔖 Schema</button>
+          <button class="chip" onclick="showExtraTab('voice')" id="etab-voice">🎤 Voice</button>
+          <button class="chip" onclick="showExtraTab('cannibal')" id="etab-cannibal">🕷 Cannibalization</button>
+        </div>
+        <div id="extra-schema" class="panel">
+          <div class="card-title">🔖 <span data-i18n="tool_schema">Schema Generator</span></div>
+          <div class="fg"><label data-i18n="lbl_content">Page Content / URL</label><textarea class="inp" id="schema-inp" rows="4" placeholder="Paste page content or describe the page..."></textarea></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn bp" onclick="genSchema()" id="schema-btn"><span data-i18n="btn_generate">Generate</span></button>
+            <select class="inp" id="schema-type" style="width:160px">
+              <option>Article</option><option>Product</option><option>FAQ</option><option>LocalBusiness</option><option>WebPage</option>
+            </select>
+          </div>
+          <div id="schema-results" style="margin-top:14px"></div>
+        </div>
+        <div id="extra-voice" class="panel" style="display:none">
+          <div class="card-title">🎤 <span data-i18n="tool_voice">Voice Search Optimizer</span></div>
+          <div class="fg"><label data-i18n="lbl_keyword">Target Keyword</label><input class="inp" id="voice-kw" placeholder="e.g. best coffee maker"/></div>
+          <button class="btn bp" onclick="genVoice()" id="voice-btn"><span data-i18n="btn_generate">Generate</span></button>
+          <div id="voice-results" style="margin-top:14px"></div>
+        </div>
+        <div id="extra-cannibal" class="panel" style="display:none">
+          <div class="card-title">🕷 <span data-i18n="tool_cannibal">Cannibalization Checker</span></div>
+          <div class="grid-2">
+            <div class="fg"><label data-i18n="lbl_url1">URL 1</label><input class="inp" id="cannibal-url1" placeholder="https://yoursite.com/page-1"/></div>
+            <div class="fg"><label data-i18n="lbl_url2">URL 2</label><input class="inp" id="cannibal-url2" placeholder="https://yoursite.com/page-2"/></div>
+          </div>
+          <button class="btn bp" onclick="checkCannibal()" id="cannibal-btn"><span data-i18n="btn_analyze">Check</span></button>
+          <div id="cannibal-results" style="margin-top:14px"></div>
+        </div>
+      </div>
+
+      <!-- ══ RSS ══ -->
+      <div id="view-rss" class="view animate-in">
+        <div class="page-title" data-i18n="nav_rss">RSS News Feed</div>
+        <p class="page-sub" data-i18n="rss_sub">Live news from top SEO &amp; tech sources</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" id="rss-source-chips">
+          <button class="chip on" onclick="filterRSS('all')" id="rss-chip-all">📋 All</button>
+        </div>
+        <div id="rss-loading" style="text-align:center;padding:30px;display:none"><div class="spinner"></div></div>
+        <div id="rss-list"></div>
+      </div>
+
+      <!-- ══ LAB (admin only) ══ -->
+      <div id="view-lab" class="view animate-in">
+        <div class="page-title">🧪 Lab · AI Artifacts</div>
+        <p class="page-sub">Generate, save &amp; reuse HTML/JS/CSS artifacts</p>
+        <div style="display:flex;gap:4px;margin-bottom:12px">
+          <button class="chip on" id="lab-tab-ai" onclick="labTab('ai')">🤖 AI</button>
+          <button class="chip" id="lab-tab-manual" onclick="labTab('manual')">✏️ Manual</button>
+          <button class="chip" id="lab-tab-biblio" onclick="labTab('biblio')">📚 Biblio</button>
+        </div>
+        <!-- AI tab -->
+        <div id="lab-ai-panel" class="panel">
+          <div class="fg"><label>Prompt</label><textarea class="inp" id="lab-prompt" rows="3" placeholder="Describe the widget or tool you want to generate..."></textarea></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="btn bp" onclick="labGenerate()">⚡ <span data-i18n="btn_generate">Generate</span></button>
+            <button class="btn bsm active" id="lab-html" onclick="labSetType('html')">HTML ✓</button>
+            <button class="btn bsm" id="lab-js" onclick="labSetType('js')">JS</button>
+            <button class="btn bsm" id="lab-css" onclick="labSetType('css')">CSS</button>
+            <button class="btn bsm" style="background:linear-gradient(135deg,rgba(0,212,170,.2),rgba(0,212,170,.05));border-color:rgba(0,212,170,.4);color:var(--ac);font-size:.5rem" onclick="insertWidgetTemplate()">🧩 Widget Base</button>
+          </div>
+          <div id="lab-output" style="background:var(--bg3);border:1px solid var(--bo);border-radius:var(--r);padding:12px;min-height:100px;font-family:var(--fm);font-size:.7rem;color:var(--tx2);white-space:pre-wrap;overflow:auto;max-height:240px"></div>
+          <div id="lab-actions" style="display:none;gap:6px;flex-wrap:wrap;margin-top:8px">
+            <button class="btn bsm" onclick="labPreviewToggle()">👁 Preview</button>
+            <button class="btn bsm" onclick="labCopy()">📋 Copy</button>
+            <button class="btn bsm bp" onclick="labSaveToBiblio()">📚 Save to Biblio</button>
+            <button class="btn bsm" style="background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(59,130,246,.05));border-color:rgba(59,130,246,.35);color:var(--blue)" onclick="labAddToDashboard()">📌 Add to Dashboard</button>
+          </div>
+          <div id="lab-preview" style="display:none;margin-top:10px;border:1px solid var(--bo);border-radius:var(--r);overflow:hidden;position:relative">
+            <button onclick="document.getElementById('lab-preview').style.display='none'" style="position:absolute;top:6px;right:6px;z-index:2;background:rgba(0,0,0,.7);border:none;color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:.8rem">✕</button>
+            <iframe id="lab-frame" style="width:100%;height:360px;border:none;background:#fff"></iframe>
+          </div>
+        </div>
+        <!-- Manual tab -->
+        <div id="lab-manual-panel" class="panel" style="display:none">
+          <div class="fg"><label>HTML/JS/CSS Code</label><textarea class="inp" id="lab-manual-code" rows="8" style="font-family:var(--fm);font-size:.68rem" placeholder="Paste your code here..."></textarea></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn bp" onclick="labManualRun()">▶ Run</button>
+            <button class="btn bsm" onclick="labSaveToBiblio(true)">📚 Save to Biblio</button>
+          </div>
+        </div>
+        <!-- Biblio tab -->
+        <div id="lab-biblio-panel" style="display:none">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px" id="biblio-cats"></div>
+          <div id="biblio-list"></div>
+        </div>
+      </div>
+
+      <!-- ══ HISTORY ══ -->
+      <div id="view-history" class="view animate-in">
+        <div class="page-title" data-i18n="nav_history">Recent Projects</div>
+        <p class="page-sub" data-i18n="history_sub">Last 10 saved analyses</p>
+        <div id="history-list"></div>
+      </div>
+
+      <!-- ══ SETTINGS ══ -->
+      <div id="view-settings" class="view animate-in">
+        <div class="page-title" data-i18n="nav_settings">Settings</div>
+        <p class="page-sub" data-i18n="settings_sub">Configure API keys, sound, RSS &amp; privacy</p>
+
+        <!-- API Keys -->
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">🤖 AI API Keys</div>
+          <div class="grid-2">
+            <div class="fg">
+              <label>Groq API Key <span class="tag" style="font-size:.5rem">FREE</span></label>
+              <input class="inp" type="password" id="cfg-groq-key" placeholder="gsk_..."/>
+              <div style="font-size:.6rem;color:var(--tx3);margin-top:4px">Free at console.groq.com</div>
+            </div>
+            <div class="fg">
+              <label>Gemini API Key</label>
+              <input class="inp" type="password" id="cfg-gemini-key" placeholder="AIza..."/>
+              <div style="font-size:.6rem;color:var(--tx3);margin-top:4px">aistudio.google.com</div>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Active AI Provider</label>
+            <div style="display:flex;gap:6px">
+              <button class="chip on" id="prov-groq" onclick="setAIProvider('groq')">⚡ Groq</button>
+              <button class="chip" id="prov-gemini" onclick="setAIProvider('gemini')">✨ Gemini</button>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Groq Model</label>
+            <select class="inp" id="cfg-groq-model" style="max-width:280px">
+              <option value="llama-3.3-70b-versatile">Llama 3.3 70B ★</option>
+              <option value="llama-3.1-70b-versatile">Llama 3.1 70B</option>
+              <option value="llama3-70b-8192">Llama 3 70B</option>
+              <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+            </select>
+          </div>
+          <button class="btn bp bsm" onclick="saveAPIKeys()">💾 <span data-i18n="btn_save">Save Keys</span></button>
+          <span id="keys-saved-badge" style="display:none;font-size:.65rem;color:var(--ac);margin-left:10px;font-family:var(--fm)">✅ Saved</span>
+        </div>
+
+        <!-- Sound -->
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">🔊 <span data-i18n="snd_title">Sound &amp; Notifications</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0">
+            <div>
+              <div style="font-size:.8rem;font-weight:600;color:var(--tx)" data-i18n="snd_ui">UI Sounds</div>
+              <div style="font-size:.62rem;color:var(--tx3)" data-i18n="snd_ui_desc">Click sounds &amp; alerts</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="snd-toggle" onchange="toggleSound(this.checked)"><div class="toggle-track"><div class="toggle-knob"></div></div></label>
+          </div>
+        </div>
+
+        <!-- RSS Settings -->
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">📡 <span data-i18n="rss_feeds_title">RSS Feed Sources</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div>
+              <div style="font-size:.8rem;font-weight:600;color:var(--tx)" data-i18n="rss_dash_label">Show RSS on Dashboard</div>
+              <div style="font-size:.62rem;color:var(--tx3)" data-i18n="rss_dash_desc">Display news on main page</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="rss-dash-toggle" onchange="toggleDashRSS(this.checked)"><div class="toggle-track"><div class="toggle-knob"></div></div></label>
+          </div>
+          <div id="rss-feeds-list" style="margin-bottom:10px"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <input class="inp" id="rss-new-url" placeholder="RSS feed URL..." style="flex:1;min-width:180px"/>
+            <input class="inp" id="rss-new-name" placeholder="Name..." style="width:120px"/>
+            <button class="btn bp bsm" onclick="addRSSFeed()">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Admin -->
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">🔐 <span data-i18n="admin_title">Admin &amp; Master Key</span></div>
+          <div class="fg">
+            <label data-i18n="admin_key_label">Master Key</label>
+            <div style="display:flex;gap:6px">
+              <div style="flex:1;position:relative">
+                <input class="inp" type="password" id="admin-key-inp" placeholder="Paste your master key..." style="width:100%;padding-right:36px"/>
+                <button onclick="(function(){const i=document.getElementById('admin-key-inp');i.type=i.type==='password'?'text':'password';})()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--tx3);font-size:.75rem;padding:2px" title="Show/hide">👁</button>
+              </div>
+              <button class="btn bp bsm" onclick="checkAdminKey()">✓ <span data-i18n="btn_activate">Activate</span></button>
+            </div>
+            <div style="margin-top:4px">
+              <label class="toggle" style="vertical-align:middle"><input type="file" accept=".json" onchange="importAdminKeyJSON(this)" style="display:none"/></label>
+              <button class="btn bsm" onclick="this.previousElementSibling.querySelector('input').click()">📂 <span data-i18n="btn_import_json">Import Key JSON</span></button>
+            </div>
+            <span id="admin-status" style="font-size:.65rem;font-family:var(--fm);color:var(--tx3);display:block;margin-top:6px"></span>
+          </div>
+          <div id="admin-panel" style="display:none">
+            <div style="font-size:.72rem;color:var(--ac);margin-bottom:8px;font-family:var(--fm)">✅ Admin mode active</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn bsm" onclick="toggleLabAccess()" id="lab-toggle-btn">🧪 Enable Lab</button>
+              <button class="btn bsm" onclick="exportBackup()">📤 Export Backup</button>
+              <button class="btn br bsm" onclick="nukeAll()">💣 Nuke All Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy -->
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">🔒 <span data-i18n="privacy_title">Privacy &amp; Legal</span></div>
+          <details style="margin-bottom:8px">
+            <summary style="cursor:pointer;font-size:.78rem;color:var(--tx);font-weight:600;padding:4px 0" data-i18n="privacy_policy">▶ Privacy Policy</summary>
+            <div style="font-size:.7rem;color:var(--tx2);line-height:1.6;padding:10px 0">
+              Elite Web SEO DUVI stores all data locally in your browser (localStorage). No data is sent to external servers except your direct API calls to Groq/Gemini. Your API keys are stored encrypted locally. We do not track users, collect analytics, or share any personal information. You can export and delete all your data at any time from this settings panel.
+            </div>
+          </details>
+          <details>
+            <summary style="cursor:pointer;font-size:.78rem;color:var(--tx);font-weight:600;padding:4px 0" data-i18n="legal_notice">▶ Legal Notice &amp; Terms of Use</summary>
+            <div style="font-size:.7rem;color:var(--tx2);line-height:1.6;padding:10px 0">
+              This application is provided "as is" for professional SEO use. AI-generated content is for reference only and should be verified before publication. © 2026 Elite Web SEO DUVI · Jaime Andrés Dueñas Vicuña. All rights reserved.
+            </div>
+          </details>
+        </div>
+
+        <!-- Pomodoro -->
+        
+        <!-- Pomodoro Settings -->
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">🍅 Pomodoro</div>
+          <div class="grid-2" style="margin-bottom:10px">
+            <div class="fg">
+              <label>Work (min)</label>
+              <input class="inp" type="number" id="pom-cfg-work" min="1" max="90" value="25" style="width:100%"/>
+            </div>
+            <div class="fg">
+              <label>Short Break (min)</label>
+              <input class="inp" type="number" id="pom-cfg-brk" min="1" max="30" value="5" style="width:100%"/>
+            </div>
+            <div class="fg">
+              <label>Long Break (min)</label>
+              <input class="inp" type="number" id="pom-cfg-longbrk" min="5" max="60" value="15" style="width:100%"/>
+            </div>
+            <div class="fg">
+              <label>Sessions before long break</label>
+              <input class="inp" type="number" id="pom-cfg-sessions" min="1" max="10" value="4" style="width:100%"/>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div>
+              <div style="font-size:.8rem;font-weight:600;color:var(--tx)">Auto-start next session</div>
+              <div style="font-size:.62rem;color:var(--tx3)">Automatically begin after timer ends</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="pom-cfg-auto" onchange="savePomCfg()"><div class="toggle-track"><div class="toggle-knob"></div></div></label>
+          </div>
+          <button class="btn bp bsm" onclick="savePomCfg()">💾 Save &amp; Reset</button>
+          <span id="pom-cfg-saved" style="display:none;font-size:.65rem;color:var(--ac);margin-left:10px;font-family:var(--fm)">✅ Applied</span>
+        </div>
+
+        <!-- Custom Buttons -->
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">🔗 Custom Link Buttons</div>
+          <div id="custom-btns-display" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-height:28px"></div>
+          <button class="btn bp bsm" onclick="openModal('modal-custom-btn')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create Button from Link
+          </button>
+        </div>
+
+        <!-- Data + Troubleshooter -->
+        <div class="panel">
+          <div class="panel-title">💾 Data Management</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn bsm" onclick="exportBackup()">📤 Export</button>
+            <label class="btn bsm" style="cursor:pointer">📥 Import<input type="file" accept=".json" onchange="importBackup(this)" style="display:none"/></label>
+            <button class="btn bsm" style="background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(245,158,11,.05));border-color:rgba(245,158,11,.35);color:var(--amber)" onclick="showView('troubleshooter')">🔧 Troubleshooter</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══ ADMIN TOOL VIEWS (hidden until admin key entered) ══ -->
+
+      <!-- Invoicing SEO -->
+      <div id="view-invoicing" class="view animate-in">
+        <div class="page-title">📄 SEO Invoicing</div>
+        <p class="page-sub">Generate quotes &amp; invoices for SEO clients</p>
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="panel">
+            <div class="panel-title">🧾 New Invoice</div>
+            <div class="fg"><label>Client Name</label><input class="inp" id="inv-client" placeholder="Client company..."/></div>
+            <div class="fg"><label>Service Description</label><textarea class="inp" id="inv-service" rows="3" placeholder="SEO audit, monthly retainer..."></textarea></div>
+            <div class="grid-2">
+              <div class="fg"><label>Amount (€)</label><input class="inp" id="inv-amount" type="number" placeholder="0.00"/></div>
+              <div class="fg"><label>Date</label><input class="inp" id="inv-date" type="date"/></div>
+            </div>
+            <div class="fg"><label>Notes</label><input class="inp" id="inv-notes" placeholder="Payment terms, VAT..."/></div>
+            <button class="btn bp" onclick="generateInvoice()">⚡ Generate with AI</button>
+          </div>
+          <div class="panel">
+            <div class="panel-title">📋 Invoice Preview</div>
+            <div id="invoice-preview" style="font-size:.75rem;color:var(--tx2);line-height:1.8;min-height:200px;white-space:pre-wrap">Fill the form and click Generate.</div>
+            <div id="invoice-actions" style="display:none;gap:6px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn bsm" onclick="copyInvoice()">📋 Copy</button>
+              <button class="btn bsm bp" onclick="printInvoice()">🖨 Print / PDF</button>
+            </div>
+          </div>
+        </div>
+        <div id="inv-history-panel" class="panel">
+          <div class="panel-title">📁 Saved Invoices</div>
+          <div id="inv-history-list" style="font-size:.75rem;color:var(--tx3)">No invoices yet.</div>
+        </div>
+      </div>
+
+      <!-- Content Calendar -->
+      <div id="view-content-cal" class="view animate-in">
+        <div class="page-title">📅 Content Calendar</div>
+        <p class="page-sub">Plan your editorial strategy with AI</p>
+        <div class="panel" style="margin-bottom:12px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+            <div class="fg" style="flex:1;min-width:180px;margin-bottom:0"><label>Niche / Topic</label><input class="inp" id="cal-niche" placeholder="e.g. WordPress SEO, travel blog..."/></div>
+            <div class="fg" style="width:130px;margin-bottom:0"><label>Month</label><input class="inp" id="cal-month" type="month"/></div>
+            <div class="fg" style="width:110px;margin-bottom:0"><label>Posts/week</label><select class="inp" id="cal-freq"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></div>
+            <button class="btn bp" onclick="generateCalendar()">⚡ Generate</button>
+          </div>
+        </div>
+        <div id="calendar-output"></div>
+      </div>
+
+      <!-- Rank Tracker -->
+      <div id="view-rank-tracker" class="view animate-in">
+        <div class="page-title">📈 Rank Tracker</div>
+        <p class="page-sub">Track keyword positions manually with history &amp; alerts</p>
+        <div class="panel" style="margin-bottom:12px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+            <div class="fg" style="flex:1;min-width:160px;margin-bottom:0"><label>Keyword</label><input class="inp" id="rank-kw" placeholder="wordpress seo plugin..."/></div>
+            <div class="fg" style="width:100px;margin-bottom:0"><label>Position</label><input class="inp" id="rank-pos" type="number" min="1" max="100" placeholder="1-100"/></div>
+            <div class="fg" style="width:140px;margin-bottom:0"><label>URL</label><input class="inp" id="rank-url" placeholder="yoursite.com/page"/></div>
+            <button class="btn bp" onclick="addRankEntry()">+ Track</button>
+          </div>
+        </div>
+        <div id="rank-list"></div>
+        <div id="rank-chart-area" style="margin-top:14px"></div>
+      </div>
+
+      <!-- Backlink Analyzer -->
+      <div id="view-backlinks" class="view animate-in">
+        <div class="page-title">🔗 Backlink Analyzer</div>
+        <p class="page-sub">AI-powered backlink profile analysis &amp; strategy</p>
+        <div class="panel" style="margin-bottom:12px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input class="inp" id="bl-url" placeholder="https://yoursite.com" style="flex:1;min-width:200px"/>
+            <button class="btn bp" onclick="analyzeBacklinks()" id="bl-btn">⚡ Analyze</button>
+          </div>
+        </div>
+        <div id="backlinks-output"></div>
+      </div>
+
+      <!-- AdSense Revenue Calculator -->
+      <div id="view-adsense-calc" class="view animate-in">
+        <div class="page-title">💰 AdSense Revenue Calculator</div>
+        <p class="page-sub">Project earnings &amp; simulate growth scenarios</p>
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="panel">
+            <div class="panel-title">📊 Current Metrics</div>
+            <div class="fg"><label>Monthly Pageviews</label><input class="inp" id="as-pv" type="number" placeholder="10000" oninput="calcAdSense()"/></div>
+            <div class="fg"><label>RPM (€ per 1000 views)</label><input class="inp" id="as-rpm" type="number" placeholder="3.50" step="0.1" oninput="calcAdSense()"/></div>
+            <div class="fg"><label>CTR (%)</label><input class="inp" id="as-ctr" type="number" placeholder="2.5" step="0.1" oninput="calcAdSense()"/></div>
+            <div class="fg"><label>CPC (€)</label><input class="inp" id="as-cpc" type="number" placeholder="0.35" step="0.01" oninput="calcAdSense()"/></div>
+            <div class="fg"><label>Traffic Growth Scenario</label>
+              <select class="inp" id="as-growth" onchange="calcAdSense()">
+                <option value="0">No growth</option><option value="10">+10%/month</option>
+                <option value="20" selected>+20%/month</option><option value="50">+50%/month</option><option value="100">Double monthly</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">💡 Projections</div>
+            <div id="adsense-results" style="font-size:.8rem;color:var(--tx2);line-height:2">Enter metrics to see projections.</div>
+            <button class="btn bp bsm" onclick="genAdSenseAdvice()" style="margin-top:12px">🤖 AI Optimization Tips</button>
+            <div id="adsense-tips" style="margin-top:10px;font-size:.75rem;color:var(--tx2);line-height:1.7"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schema Manager -->
+      <div id="view-schema-mgr" class="view animate-in">
+        <div class="page-title">🏷 Schema Manager</div>
+        <p class="page-sub">Build, save &amp; reuse JSON-LD schema markup library</p>
+        <div class="panel" style="margin-bottom:12px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+            <div class="fg" style="flex:1;min-width:160px;margin-bottom:0"><label>Page Description / URL</label><input class="inp" id="sm-desc" placeholder="Describe the page or paste URL..."/></div>
+            <div class="fg" style="width:150px;margin-bottom:0"><label>Schema Type</label>
+              <select class="inp" id="sm-type">
+                <option>Article</option><option>Product</option><option>FAQ</option><option>LocalBusiness</option>
+                <option>Recipe</option><option>Event</option><option>Person</option><option>WebPage</option><option>HowTo</option>
+              </select>
+            </div>
+            <button class="btn bp" onclick="generateSchema()" id="sm-btn">⚡ Generate</button>
+          </div>
+        </div>
+        <div id="schema-output"></div>
+        <div id="schema-library" style="margin-top:14px"></div>
+      </div>
+
+      <!-- ══ TROUBLESHOOTER ══ -->
+      <div id="view-troubleshooter" class="view animate-in">
+        <div class="page-title">🔧 Troubleshooter</div>
+        <p class="page-sub">App health &amp; diagnostics</p>
+        <div id="troubleshooter-output" style="margin-bottom:12px">
+          <div style="text-align:center;padding:30px;color:var(--tx3);font-size:.8rem">Click "Run Diagnostics" to check your app.</div>
+        </div>
+        <button class="btn bp" onclick="runTroubleshooter()" id="ts-run-btn">⚡ Run Diagnostics</button>
+      </div>
+
+      <!-- ══ MANUAL ══ -->
+      <div id="view-manual" class="view animate-in">
+        <div class="page-title">📖 User Manual</div>
+        <p class="page-sub">How to get the most out of Elite Web SEO DUVI</p>
+        <div id="manual-content" style="max-width:780px"></div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-layout -->
+</div><!-- /app -->
+
+<!-- AI CHAT PANEL -->
+<div id="chat-panel">
+  <div id="chat-header">
+    <div style="display:flex;align-items:center;gap:8px;color:#000;font-family:var(--fn);font-weight:700;font-size:.85rem">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a7 7 0 0 1 7 7c0 3.5-2 6.5-5 7.5V18h-4v-1.5C7 15.5 5 12.5 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+      Elite AI Agent
+    </div>
+    <button onclick="toggleChat()" style="background:rgba(0,0,0,.2);border:none;color:#000;width:26px;height:26px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+  </div>
+  <div id="chat-messages">
+    <div class="chat-msg bot">👋 Hi! I'm your Elite SEO AI Agent. Ask me anything about SEO, AdSense, WordPress optimization, or how to use this app!</div>
+  </div>
+  <div id="chat-input-row">
+    <button class="btn bsm" id="voice-btn" onclick="startVoice()" title="Voice input" style="padding:8px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <input class="inp" id="chat-input" placeholder="Ask anything..." style="flex:1" onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="btn bp bsm" onclick="sendChat()" style="padding:8px 12px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-folder">
+  <div class="modal-box">
+    <div class="modal-title">📁 New Folder</div>
+    <div class="fg"><label>Folder Name</label><input class="inp" id="folder-name-inp" placeholder="My Research..."/></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal('modal-folder')">Cancel</button>
+      <button class="btn bp" onclick="createFolder()">Create</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-note">
+  <div class="modal-box">
+    <div class="modal-title">📝 New Note</div>
+    <div class="fg"><label>Title</label><input class="inp" id="note-title-inp" placeholder="Note title..."/></div>
+    <div class="fg">
+      <label>Folder</label>
+      <select class="inp" id="note-folder-sel"><option value="">— No folder —</option></select>
+    </div>
+    <div class="fg"><label>Content</label><textarea class="inp" id="note-content-inp" rows="5" placeholder="Write your note..."></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal('modal-note')">Cancel</button>
+      <button class="btn bp" onclick="createNote()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-biblio-save">
+  <div class="modal-box">
+    <div class="modal-title">📚 Save to Biblio Lab</div>
+    <div class="fg"><label>Name</label><input class="inp" id="biblio-save-name" placeholder="My Artifact..."/></div>
+    <div class="fg">
+      <label>Category</label>
+      <select class="inp" id="biblio-save-cat">
+        <option>SEO Tools</option><option>Widgets</option><option>Utilities</option><option>Templates</option><option>Other</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal('modal-biblio-save')">Cancel</button>
+      <button class="btn bp" onclick="confirmSaveBiblio()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-note-view">
+  <div class="modal-box" style="max-width:540px">
+    <div class="modal-title" id="note-view-title"></div>
+    <div id="note-view-content" style="font-size:.8rem;color:var(--tx2);line-height:1.7;white-space:pre-wrap;max-height:60vh;overflow-y:auto;margin-bottom:16px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn br bsm" id="note-view-del">🗑 Delete</button>
+      <button class="btn" onclick="closeModal('modal-note-view')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// ELITE WEB SEO · DUVI  —  Complete Single-File App
+// ══════════════════════════════════════════════════════════════════
+
+// ── STORAGE ──
+const LS = {
+  get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+const S = {
+  get notes(){return LS.get('elite_notes',[])},set notes(v){LS.set('elite_notes',v)},
+  get folders(){return LS.get('elite_folders',[])},set folders(v){LS.set('elite_folders',v)},
+  get links(){return LS.get('elite_links',[])},set links(v){LS.set('elite_links',v)},
+  get history(){return LS.get('elite_history',[])},set history(v){LS.set('elite_history',v)},
+  get biblio(){return LS.get('elite_biblio',[])},set biblio(v){LS.set('elite_biblio',v)},
+  get config(){return LS.get('elite_config',{})},set config(v){LS.set('elite_config',v)},
+};
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const now8601=()=>new Date().toISOString();
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// ── TRANSLATIONS ──
+const TRANSLATIONS = {
+  en:{
+    hero_title:'Dominate Your Niche',hero_sub:'The ultimate AI suite for WordPress SEO.',
+    nav_general:'General',nav_dashboard:'Dashboard',nav_notes:'Notes',nav_links:'Links',
+    nav_seo:'SEO Tools',nav_audit:'360° Audit',nav_titles:'Title Optimizer',
+    nav_competitor:'Competitor Clash',nav_extras:'Elite Tools',nav_content:'Content',
+    nav_rss:'RSS News',nav_history:'Recent',nav_settings:'Settings',
+    btn_add:'Add',btn_save:'Save',btn_analyze:'Analyze',btn_generate:'Generate',
+    btn_new_folder:'New Folder',btn_new_note:'New Note',btn_activate:'Activate',
+    btn_import_json:'Import Key JSON',notes_sub:'Organize your SEO research',
+    links_sub:'Save & organize URLs',audit_sub:'Deep technical analysis powered by AI',
+    titles_sub:'Generate CTR-focused headlines',comp_sub:'Compare vs industry giants',
+    extras_sub:'Schema, Voice Search & Cannibalization',rss_sub:'Live news from top sources',
+    history_sub:'Last 10 saved analyses',settings_sub:'Configure API, sound & privacy',
+    lbl_url:'Website URL',lbl_topic:'Topic / Current Title',lbl_your_url:'Your URL',
+    lbl_niche:'Niche / Industry',lbl_content:'Page Content',lbl_keyword:'Target Keyword',
+    lbl_url1:'URL 1',lbl_url2:'URL 2',tool_schema:'Schema Generator',
+    tool_voice:'Voice Search Optimizer',tool_cannibal:'Cannibalization Checker',
+    snd_title:'Sound & Notifications',snd_ui:'UI Sounds',snd_ui_desc:'Click sounds & alerts',
+    rss_feeds_title:'RSS Feed Sources',rss_dash_label:'Show RSS on Dashboard',
+    rss_dash_desc:'Display news on main page',admin_title:'Admin & Master Key',
+    admin_key_label:'Master Key',privacy_title:'Privacy & Legal',
+    privacy_policy:'▶ Privacy Policy',legal_notice:'▶ Legal Notice',
+    card_audit_desc:'Deep analysis for AdSense approval.',card_title_desc:'CTR-focused headlines.',
+    card_comp_desc:'Compare vs Giants & find gaps.',card_notes_desc:'Organize research in folders.',
+    card_rss_desc:'Live news from top SEO sources.',card_extras_desc:'Schema, Voice & Cannibalization.',
+    agent_btn:'AI Agent',empty_notes:'No notes yet. Create your first!',
+    empty_links:'No links saved yet.',empty_history:'No history. Start analyzing!',
+    nav_history:'Recent',
+  },
+  es:{
+    hero_title:'Domina Tu Nicho',hero_sub:'La suite AI definitiva para SEO en WordPress.',
+    nav_general:'General',nav_dashboard:'Panel',nav_notes:'Notas',nav_links:'Links',
+    nav_seo:'Herramientas SEO',nav_audit:'Auditoría 360°',nav_titles:'Optimizador Títulos',
+    nav_competitor:'Choque Competencia',nav_extras:'Herramientas Élite',nav_content:'Contenido',
+    nav_rss:'Noticias RSS',nav_history:'Recientes',nav_settings:'Ajustes',
+    btn_add:'Añadir',btn_save:'Guardar',btn_analyze:'Analizar',btn_generate:'Generar',
+    btn_new_folder:'Nueva Carpeta',btn_new_note:'Nueva Nota',btn_activate:'Activar',
+    btn_import_json:'Importar Clave JSON',notes_sub:'Organiza tu investigación SEO',
+    links_sub:'Guarda y organiza URLs',audit_sub:'Análisis técnico profundo con IA',
+    titles_sub:'Genera títulos optimizados para CTR',comp_sub:'Compara contra gigantes del sector',
+    extras_sub:'Schema, Búsqueda por voz y Canibalización',rss_sub:'Noticias en vivo de fuentes top',
+    history_sub:'Últimos 10 análisis guardados',settings_sub:'Configura API, sonido y privacidad',
+    lbl_url:'URL del sitio web',lbl_topic:'Tema / Título actual',lbl_your_url:'Tu URL',
+    lbl_niche:'Nicho / Industria',lbl_content:'Contenido de la página',lbl_keyword:'Keyword objetivo',
+    lbl_url1:'URL 1',lbl_url2:'URL 2',tool_schema:'Generador de Schema',
+    tool_voice:'Optimizador Búsqueda Voz',tool_cannibal:'Detector de Canibalización',
+    snd_title:'Sonido y Notificaciones',snd_ui:'Sonidos UI',snd_ui_desc:'Clics y alertas',
+    rss_feeds_title:'Fuentes RSS de Noticias',rss_dash_label:'Mostrar RSS en Dashboard',
+    rss_dash_desc:'Noticias en la página principal',admin_title:'Admin y Clave Maestra',
+    admin_key_label:'Clave Maestra',privacy_title:'Privacidad y Legal',
+    privacy_policy:'▶ Política de Privacidad',legal_notice:'▶ Aviso Legal',
+    card_audit_desc:'Análisis profundo para AdSense.',card_title_desc:'Títulos enfocados en CTR.',
+    card_comp_desc:'Compara vs Gigantes.',card_notes_desc:'Organiza en carpetas.',
+    card_rss_desc:'Noticias SEO en vivo.',card_extras_desc:'Schema, Voz y Canibalización.',
+    agent_btn:'Agente AI',empty_notes:'Sin notas. ¡Crea la primera!',
+    empty_links:'Sin links guardados.',empty_history:'Sin historial. ¡Empieza a analizar!',
+  },
+  zh:{
+    hero_title:'主宰你的领域',hero_sub:'WordPress SEO终极AI套件。',
+    nav_general:'通用',nav_dashboard:'仪表板',nav_notes:'笔记',nav_links:'链接',
+    nav_seo:'SEO工具',nav_audit:'360°审计',nav_titles:'标题优化',
+    nav_competitor:'竞争分析',nav_extras:'精英工具',nav_content:'内容',
+    nav_rss:'RSS新闻',nav_history:'最近',nav_settings:'设置',
+    btn_add:'添加',btn_save:'保存',btn_analyze:'分析',btn_generate:'生成',
+    btn_new_folder:'新建文件夹',btn_new_note:'新建笔记',btn_activate:'激活',
+    btn_import_json:'导入密钥JSON',notes_sub:'整理SEO研究',links_sub:'保存和管理URL',
+    audit_sub:'AI驱动的深度技术分析',titles_sub:'生成CTR优化标题',
+    comp_sub:'与行业巨头比较',extras_sub:'架构、语音搜索和关键词蚕食',
+    rss_sub:'顶级来源的实时新闻',history_sub:'最近10次保存的分析',
+    settings_sub:'配置API、声音和隐私',lbl_url:'网站URL',lbl_topic:'主题/当前标题',
+    lbl_your_url:'您的URL',lbl_niche:'领域/行业',lbl_content:'页面内容',
+    lbl_keyword:'目标关键词',lbl_url1:'URL 1',lbl_url2:'URL 2',
+    tool_schema:'架构生成器',tool_voice:'语音搜索优化',tool_cannibal:'关键词蚕食检测',
+    snd_title:'声音和通知',snd_ui:'UI声音',snd_ui_desc:'点击声音和提醒',
+    rss_feeds_title:'RSS新闻源',rss_dash_label:'在仪表板显示RSS',
+    rss_dash_desc:'在主页显示新闻',admin_title:'管理员和主密钥',
+    admin_key_label:'主密钥',privacy_title:'隐私和法律',
+    privacy_policy:'▶ 隐私政策',legal_notice:'▶ 法律声明',
+    card_audit_desc:'AdSense审批深度分析。',card_title_desc:'CTR优化标题。',
+    card_comp_desc:'与巨头比较。',card_notes_desc:'在文件夹中整理。',
+    card_rss_desc:'实时SEO新闻。',card_extras_desc:'架构、语音和蚕食。',
+    agent_btn:'AI助手',empty_notes:'暂无笔记。创建第一个！',
+    empty_links:'暂无链接。',empty_history:'暂无历史记录。',
+  },
+  fil:{
+    hero_title:'Dominahin ang Iyong Niche',hero_sub:'Ultimate AI suite para sa WordPress SEO.',
+    nav_general:'General',nav_dashboard:'Dashboard',nav_notes:'Mga Tala',nav_links:'Mga Link',
+    nav_seo:'SEO Tools',nav_audit:'360° Audit',nav_titles:'Title Optimizer',
+    nav_competitor:'Competitor Clash',nav_extras:'Elite Tools',nav_content:'Nilalaman',
+    nav_rss:'RSS Balita',nav_history:'Kamakailang',nav_settings:'Mga Setting',
+    btn_add:'Idagdag',btn_save:'I-save',btn_analyze:'Suriin',btn_generate:'Gumawa',
+    btn_new_folder:'Bagong Folder',btn_new_note:'Bagong Tala',btn_activate:'I-activate',
+    btn_import_json:'Mag-import ng JSON Key',notes_sub:'Ayusin ang iyong pananaliksik',
+    links_sub:'I-save at pamahalaan ang mga URL',audit_sub:'Malalim na pagsusuri gamit AI',
+    titles_sub:'Gumawa ng mga title na nakatuon sa CTR',comp_sub:'Ikumpara sa mga higante',
+    extras_sub:'Schema, Voice Search at Cannibalization',rss_sub:'Live na balita',
+    history_sub:'Huling 10 na na-save',settings_sub:'I-configure ang API at privacy',
+    lbl_url:'URL ng Website',lbl_topic:'Paksa / Kasalukuyang Title',
+    lbl_your_url:'Iyong URL',lbl_niche:'Niche / Industriya',lbl_content:'Nilalaman ng Pahina',
+    lbl_keyword:'Target Keyword',lbl_url1:'URL 1',lbl_url2:'URL 2',
+    tool_schema:'Schema Generator',tool_voice:'Voice Search Optimizer',tool_cannibal:'Cannibalization Checker',
+    snd_title:'Tunog at Notipikasyon',snd_ui:'UI Sounds',snd_ui_desc:'Mga click sound',
+    rss_feeds_title:'Mga RSS Feed',rss_dash_label:'Ipakita ang RSS sa Dashboard',
+    rss_dash_desc:'Balita sa pangunahing pahina',admin_title:'Admin at Master Key',
+    admin_key_label:'Master Key',privacy_title:'Privacy at Legal',
+    privacy_policy:'▶ Patakaran sa Privacy',legal_notice:'▶ Legal na Abiso',
+    card_audit_desc:'Malalim na pagsusuri para sa AdSense.',card_title_desc:'Mga title para sa CTR.',
+    card_comp_desc:'Ikumpara sa mga gigante.',card_notes_desc:'Ayusin sa mga folder.',
+    card_rss_desc:'Live na SEO balita.',card_extras_desc:'Schema, Boses at Cannibalization.',
+    agent_btn:'AI Agent',empty_notes:'Walang tala pa. Gumawa ng una!',
+    empty_links:'Walang na-save na link.',empty_history:'Walang kasaysayan.',
+  },
+  hi:{
+    hero_title:'अपने क्षेत्र पर हावी हों',hero_sub:'WordPress SEO के लिए अल्टीमेट AI सूट।',
+    nav_general:'सामान्य',nav_dashboard:'डैशबोर्ड',nav_notes:'नोट्स',nav_links:'लिंक',
+    nav_seo:'SEO टूल्स',nav_audit:'360° ऑडिट',nav_titles:'टाइटल ऑप्टिमाइज़र',
+    nav_competitor:'प्रतिस्पर्धी विश्लेषण',nav_extras:'एलीट टूल्स',nav_content:'सामग्री',
+    nav_rss:'RSS समाचार',nav_history:'हाल का',nav_settings:'सेटिंग्स',
+    btn_add:'जोड़ें',btn_save:'सहेजें',btn_analyze:'विश्लेषण',btn_generate:'बनाएं',
+    btn_new_folder:'नया फ़ोल्डर',btn_new_note:'नया नोट',btn_activate:'सक्रिय करें',
+    btn_import_json:'JSON कुंजी आयात करें',notes_sub:'अपना अनुसंधान व्यवस्थित करें',
+    links_sub:'URLs सहेजें और प्रबंधित करें',audit_sub:'AI द्वारा गहन तकनीकी विश्लेषण',
+    titles_sub:'CTR-केंद्रित शीर्षक बनाएं',comp_sub:'दिग्गजों से तुलना करें',
+    extras_sub:'Schema, Voice Search और Cannibalization',rss_sub:'शीर्ष स्रोतों से लाइव समाचार',
+    history_sub:'अंतिम 10 सहेजे गए विश्लेषण',settings_sub:'API और गोपनीयता कॉन्फ़िगर करें',
+    lbl_url:'वेबसाइट URL',lbl_topic:'विषय / वर्तमान शीर्षक',
+    lbl_your_url:'आपका URL',lbl_niche:'क्षेत्र / उद्योग',lbl_content:'पृष्ठ सामग्री',
+    lbl_keyword:'लक्ष्य कीवर्ड',lbl_url1:'URL 1',lbl_url2:'URL 2',
+    tool_schema:'Schema जेनरेटर',tool_voice:'Voice Search ऑप्टिमाइज़र',tool_cannibal:'Cannibalization चेकर',
+    snd_title:'ध्वनि और सूचनाएं',snd_ui:'UI ध्वनियां',snd_ui_desc:'क्लिक ध्वनियां',
+    rss_feeds_title:'RSS फ़ीड स्रोत',rss_dash_label:'Dashboard पर RSS दिखाएं',
+    rss_dash_desc:'मुख्य पृष्ठ पर समाचार',admin_title:'Admin और मास्टर कुंजी',
+    admin_key_label:'मास्टर कुंजी',privacy_title:'गोपनीयता और कानूनी',
+    privacy_policy:'▶ गोपनीयता नीति',legal_notice:'▶ कानूनी नोटिस',
+    card_audit_desc:'AdSense के लिए गहन विश्लेषण।',card_title_desc:'CTR-केंद्रित शीर्षक।',
+    card_comp_desc:'दिग्गजों से तुलना।',card_notes_desc:'फ़ोल्डर में व्यवस्थित।',
+    card_rss_desc:'लाइव SEO समाचार।',card_extras_desc:'Schema, आवाज़ और Cannibalization।',
+    agent_btn:'AI एजेंट',empty_notes:'अभी कोई नोट नहीं। पहला बनाएं!',
+    empty_links:'कोई लिंक सहेजा नहीं।',empty_history:'कोई इतिहास नहीं।',
+  },
+  ru:{
+    hero_title:'Доминируйте в своей нише',hero_sub:'Лучший AI-套件 для WordPress SEO.',
+    nav_general:'Общее',nav_dashboard:'Главная',nav_notes:'Заметки',nav_links:'Ссылки',
+    nav_seo:'SEO Инструменты',nav_audit:'360° Аудит',nav_titles:'Оптимизатор заголовков',
+    nav_competitor:'Анализ конкурентов',nav_extras:'Элитные инструменты',nav_content:'Контент',
+    nav_rss:'RSS Новости',nav_history:'Недавние',nav_settings:'Настройки',
+    btn_add:'Добавить',btn_save:'Сохранить',btn_analyze:'Анализ',btn_generate:'Создать',
+    btn_new_folder:'Новая папка',btn_new_note:'Новая заметка',btn_activate:'Активировать',
+    btn_import_json:'Импорт JSON ключа',notes_sub:'Организуйте исследования',
+    links_sub:'Сохраняйте и управляйте URL',audit_sub:'Глубокий технический анализ с AI',
+    titles_sub:'Генерация заголовков с высоким CTR',comp_sub:'Сравнение с гигантами индустрии',
+    extras_sub:'Schema, голосовой поиск и каннибализация',rss_sub:'Прямые новости',
+    history_sub:'Последние 10 сохранённых анализов',settings_sub:'Настройка API и конфиденциальности',
+    lbl_url:'URL сайта',lbl_topic:'Тема / Текущий заголовок',
+    lbl_your_url:'Ваш URL',lbl_niche:'Ниша / Отрасль',lbl_content:'Содержимое страницы',
+    lbl_keyword:'Целевое ключевое слово',lbl_url1:'URL 1',lbl_url2:'URL 2',
+    tool_schema:'Генератор Schema',tool_voice:'Оптимизатор голосового поиска',tool_cannibal:'Проверка каннибализации',
+    snd_title:'Звук и уведомления',snd_ui:'Звуки интерфейса',snd_ui_desc:'Клики и оповещения',
+    rss_feeds_title:'Источники RSS',rss_dash_label:'Показать RSS на главной',
+    rss_dash_desc:'Новости на главной странице',admin_title:'Администратор и мастер-ключ',
+    admin_key_label:'Мастер-ключ',privacy_title:'Конфиденциальность и юридические',
+    privacy_policy:'▶ Политика конфиденциальности',legal_notice:'▶ Правовое уведомление',
+    card_audit_desc:'Глубокий анализ для AdSense.',card_title_desc:'Заголовки для CTR.',
+    card_comp_desc:'Сравнение с гигантами.',card_notes_desc:'Организация в папках.',
+    card_rss_desc:'Прямые SEO новости.',card_extras_desc:'Schema, голос и каннибализация.',
+    agent_btn:'AI Агент',empty_notes:'Заметок пока нет. Создайте первую!',
+    empty_links:'Ссылок не сохранено.',empty_history:'Нет истории.',
+  },
+  ms:{
+    hero_title:'Kuasai Niche Anda',hero_sub:'Suite AI terbaik untuk WordPress SEO.',
+    nav_general:'Umum',nav_dashboard:'Papan Pemuka',nav_notes:'Nota',nav_links:'Pautan',
+    nav_seo:'Alat SEO',nav_audit:'Audit 360°',nav_titles:'Pengoptimum Tajuk',
+    nav_competitor:'Pertandingan Pesaing',nav_extras:'Alat Elit',nav_content:'Kandungan',
+    nav_rss:'Berita RSS',nav_history:'Terkini',nav_settings:'Tetapan',
+    btn_add:'Tambah',btn_save:'Simpan',btn_analyze:'Analisis',btn_generate:'Jana',
+    btn_new_folder:'Folder Baharu',btn_new_note:'Nota Baharu',btn_activate:'Aktifkan',
+    btn_import_json:'Import Kunci JSON',notes_sub:'Susun penyelidikan SEO anda',
+    links_sub:'Simpan dan urus URL',audit_sub:'Analisis teknikal mendalam dengan AI',
+    titles_sub:'Jana tajuk berorientasikan CTR',comp_sub:'Bandingkan dengan gergasi industri',
+    extras_sub:'Schema, Carian Suara dan Kanibalisasi',rss_sub:'Berita langsung dari sumber terbaik',
+    history_sub:'10 analisis terakhir yang disimpan',settings_sub:'Konfigurasikan API dan privasi',
+    lbl_url:'URL Laman Web',lbl_topic:'Topik / Tajuk Semasa',
+    lbl_your_url:'URL Anda',lbl_niche:'Niche / Industri',lbl_content:'Kandungan Halaman',
+    lbl_keyword:'Kata Kunci Sasaran',lbl_url1:'URL 1',lbl_url2:'URL 2',
+    tool_schema:'Penjana Schema',tool_voice:'Pengoptimum Carian Suara',tool_cannibal:'Penyemak Kanibalisasi',
+    snd_title:'Bunyi dan Pemberitahuan',snd_ui:'Bunyi UI',snd_ui_desc:'Bunyi klik dan amaran',
+    rss_feeds_title:'Sumber RSS',rss_dash_label:'Tunjuk RSS di Dashboard',
+    rss_dash_desc:'Berita di halaman utama',admin_title:'Admin dan Kunci Induk',
+    admin_key_label:'Kunci Induk',privacy_title:'Privasi dan Undang-undang',
+    privacy_policy:'▶ Dasar Privasi',legal_notice:'▶ Notis Undang-undang',
+    card_audit_desc:'Analisis mendalam untuk AdSense.',card_title_desc:'Tajuk berorientasikan CTR.',
+    card_comp_desc:'Bandingkan dengan gergasi.',card_notes_desc:'Susun dalam folder.',
+    card_rss_desc:'Berita SEO langsung.',card_extras_desc:'Schema, Suara dan Kanibalisasi.',
+    agent_btn:'Ejen AI',empty_notes:'Tiada nota lagi. Buat yang pertama!',
+    empty_links:'Tiada pautan disimpan.',empty_history:'Tiada sejarah.',
+  },
+  ar:{
+    hero_title:'سيطر على مجالك',hero_sub:'الجناح الشامل للذكاء الاصطناعي لـ SEO.',
+    nav_general:'عام',nav_dashboard:'لوحة التحكم',nav_notes:'الملاحظات',nav_links:'الروابط',
+    nav_seo:'أدوات SEO',nav_audit:'تدقيق 360°',nav_titles:'محسّن العناوين',
+    nav_competitor:'تحليل المنافسين',nav_extras:'الأدوات المتقدمة',nav_content:'المحتوى',
+    nav_rss:'أخبار RSS',nav_history:'الأحداث الأخيرة',nav_settings:'الإعدادات',
+    btn_add:'إضافة',btn_save:'حفظ',btn_analyze:'تحليل',btn_generate:'توليد',
+    btn_new_folder:'مجلد جديد',btn_new_note:'ملاحظة جديدة',btn_activate:'تفعيل',
+    btn_import_json:'استيراد مفتاح JSON',notes_sub:'نظّم أبحاث SEO',
+    links_sub:'احفظ وأدر الروابط',audit_sub:'تحليل تقني عميق بالذكاء الاصطناعي',
+    titles_sub:'توليد عناوين تركز على CTR',comp_sub:'مقارنة مع عمالقة الصناعة',
+    extras_sub:'Schema والبحث الصوتي والتكنيبال',rss_sub:'أخبار مباشرة من أفضل المصادر',
+    history_sub:'آخر 10 تحليلات',settings_sub:'إعداد API والخصوصية',
+    lbl_url:'رابط الموقع',lbl_topic:'الموضوع / العنوان الحالي',
+    lbl_your_url:'رابطك',lbl_niche:'المجال / الصناعة',lbl_content:'محتوى الصفحة',
+    lbl_keyword:'الكلمة المفتاحية',lbl_url1:'رابط 1',lbl_url2:'رابط 2',
+    tool_schema:'مولّد Schema',tool_voice:'محسّن البحث الصوتي',tool_cannibal:'كاشف التكنيبال',
+    snd_title:'الصوت والإشعارات',snd_ui:'أصوات الواجهة',snd_ui_desc:'أصوات النقر والتنبيهات',
+    rss_feeds_title:'مصادر RSS',rss_dash_label:'عرض RSS في لوحة التحكم',
+    rss_dash_desc:'الأخبار في الصفحة الرئيسية',admin_title:'المشرف والمفتاح الرئيسي',
+    admin_key_label:'المفتاح الرئيسي',privacy_title:'الخصوصية والقانون',
+    privacy_policy:'▶ سياسة الخصوصية',legal_notice:'▶ الإشعار القانوني',
+    card_audit_desc:'تحليل عميق لـ AdSense.',card_title_desc:'عناوين تركز على CTR.',
+    card_comp_desc:'مقارنة مع العمالقة.',card_notes_desc:'تنظيم في المجلدات.',
+    card_rss_desc:'أخبار SEO مباشرة.',card_extras_desc:'Schema والصوت والتكنيبال.',
+    agent_btn:'وكيل AI',empty_notes:'لا ملاحظات بعد. أنشئ أولى!',
+    empty_links:'لا روابط محفوظة.',empty_history:'لا توجد سجلات.',
+  },
+};
+let curLang = LS.get('elite_config',{}).lang || 'es';
+function t(key){ const tr=TRANSLATIONS[curLang]||TRANSLATIONS.es; return tr[key]||TRANSLATIONS.en[key]||key; }
+function setLang(lang){
+  curLang=lang;
+  const cfg=S.config; cfg.lang=lang; S.config=cfg;
+  const isRTL=lang==='ar';
+  document.documentElement.setAttribute('dir',isRTL?'rtl':'ltr');
+  // Update topbar lang chips
+  ['en','es','zh','fil','hi','ru','ms','ar'].forEach(l=>{
+    const b=document.getElementById('lb-'+l);
+    if(b) b.classList.toggle('on',l===lang);
+    const sb=document.getElementById('sb-lb-'+l);
+    if(sb) sb.classList.toggle('on',l===lang);
+  });
+  // Apply data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    const v=t(k); if(v!==k)el.textContent=v;
+  });
+  document.getElementById('agent-btn-label').textContent=t('agent_btn');
+  // Re-render current view for dynamic strings
+  const reRender={notes:renderNotes,links:renderLinks,history:renderHistory};
+  if(reRender[curView]) reRender[curView]();
+}
+
+// ── SOUND ──
+let soundOn = LS.get('elite_config',{}).sound !== false;
+const _ctx = new (window.AudioContext||window.webkitAudioContext)();
+function playClick(){
+  if(!soundOn) return;
+  try{
+    const o=_ctx.createOscillator(),g=_ctx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(900,_ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(450,_ctx.currentTime+.08);
+    g.gain.setValueAtTime(.04,_ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,_ctx.currentTime+.08);
+    o.connect(g); g.connect(_ctx.destination); o.start(); o.stop(_ctx.currentTime+.08);
+  }catch{}
+}
+function playSuccess(){
+  if(!soundOn) return;
+  try{
+    [440,660,880].forEach((f,i)=>setTimeout(()=>{
+      const o=_ctx.createOscillator(),g=_ctx.createGain();
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(.04,_ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001,_ctx.currentTime+.18);
+      o.connect(g); g.connect(_ctx.destination); o.start(); o.stop(_ctx.currentTime+.18);
+    },i*100));
+  }catch{}
+}
+function toggleSound(v){ soundOn=v; const cfg=S.config; cfg.sound=v; S.config=cfg; }
+
+// ── TOAST ──
+function toast(title,msg,ms=2800){
+  let t=document.getElementById('_toast');
+  if(!t){t=document.createElement('div');t.id='_toast';
+    t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--bg2);border:1px solid var(--bo2);border-radius:var(--r);padding:10px 18px;font-size:.76rem;font-family:var(--fb);color:var(--tx);z-index:9999;transition:transform .3s;max-width:90vw;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.5)';
+    document.body.appendChild(t);}
+  t.innerHTML=`<strong style="color:var(--ac)">${esc(title)}</strong>${msg?' · '+esc(msg):''}`;
+  t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(t._t); t._t=setTimeout(()=>{t.style.transform='translateX(-50%) translateY(100px)'},ms);
+}
+
+// ── THEME ──
+function setTheme(th){
+  document.documentElement.setAttribute('data-theme',th);
+  ['dark','light','digital'].forEach(x=>{
+    const b=document.getElementById('th-'+x);
+    if(b) b.classList.toggle('active',x===th);
+    const sb=document.getElementById('sb-th-'+x);
+    if(sb) sb.classList.toggle('on',x===th);
+  });
+  const cfg=S.config; cfg.theme=th; S.config=cfg;
+}
+
+// ── NAVIGATION ──
+let curView='dashboard';
+function showView(id){
+  playClick();
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const view=document.getElementById('view-'+id);
+  if(view){ view.classList.add('active'); view.classList.add('animate-in'); }
+  const nav=document.getElementById('nav-'+id);
+  if(nav) nav.classList.add('active');
+  curView=id;
+  // Close sidebar on mobile
+  if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('open');
+  // Render hooks
+  const hooks={notes:renderNotes,links:renderLinks,history:renderHistory,
+    rss:()=>{if(!_rssLoaded)loadRSSFeed();},
+    settings:initSettings,lab:renderBiblio,
+    troubleshooter:()=>{},
+    manual:renderManual,
+    invoicing:renderInvHistory,
+    'content-cal':()=>{},
+    'rank-tracker':renderRankList,
+    backlinks:()=>{},
+    'adsense-calc':calcAdSense,
+    'schema-mgr':renderSchemaLibrary,
+    dashboard:()=>{renderDashRSSPreview();renderDashWidgets();}}; 
+  if(hooks[id]) hooks[id]();
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ── POMODORO ──
+let pomCfg={work:25,brk:5,longBrk:15,sessions:4,autoStart:false};
+let pomLeft=pomCfg.work*60, pomActive=false, pomWork=true, pomInterval=null, pomSession=0;
+function pomToggle(){
+  pomActive=!pomActive;
+  const btn=document.getElementById('pom-btn');
+  if(pomActive){
+    pomInterval=setInterval(()=>{
+      pomLeft--;
+      if(pomLeft<=0){
+        clearInterval(pomInterval); pomActive=false;
+        playSuccess();
+        if(pomWork){
+          pomSession++;
+          const isLong=pomSession%pomCfg.sessions===0;
+          pomWork=false;
+          pomLeft=(isLong?pomCfg.longBrk:pomCfg.brk)*60;
+          document.getElementById('pom-mode').textContent=isLong?'LONG BRK':'BREAK';
+          toast('🍅 Pomodoro',isLong?'Long break! '+pomCfg.longBrk+'min':'Break time! '+pomCfg.brk+'min');
+        } else {
+          pomWork=true;
+          pomLeft=pomCfg.work*60;
+          document.getElementById('pom-mode').textContent='WORK';
+          toast('🍅 Pomodoro','Work session #'+(pomSession+1));
+        }
+        pomUpdate();
+        if(pomCfg.autoStart) pomToggle();
+        return;
+      }
+      pomUpdate();
+    },1000);
+    btn.innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  } else {
+    clearInterval(pomInterval);
+    btn.innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+  }
+}
+function pomReset(){
+  clearInterval(pomInterval); pomActive=false; pomWork=true; pomSession=0;
+  pomLeft=pomCfg.work*60;
+  pomUpdate();
+  document.getElementById('pom-mode').textContent='WORK';
+  document.getElementById('pom-btn').innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+}
+function loadPomSettings(){
+  const cfg=S.config;
+  if(cfg.pomCfg) pomCfg={...pomCfg,...cfg.pomCfg};
+  pomLeft=pomCfg.work*60; pomUpdate();
+  // Update settings panel fields (both old and new IDs for safety)
+  // Update settings panel fields
+  const pfx='pom-cfg-';
+  [{id:'work',val:pomCfg.work},{id:'brk',val:pomCfg.brk},{id:'longbrk',val:pomCfg.longBrk},{id:'sessions',val:pomCfg.sessions}]
+    .forEach(({id,val})=>{const el=document.getElementById(pfx+id);if(el)el.value=val;});
+  const autoEl=document.getElementById('pom-cfg-auto');if(autoEl)autoEl.checked=!!pomCfg.autoStart;
+}
+function pomUpdate(){
+  const m=Math.floor(pomLeft/60).toString().padStart(2,'0');
+  const s=(pomLeft%60).toString().padStart(2,'0');
+  document.getElementById('pom-display').textContent=m+':'+s;
+}
+
+// ── NOTES & FOLDERS ──
+function renderNotes(){
+  renderFolders();
+  const notes=S.notes;
+  const el=document.getElementById('notes-list');
+  if(!notes.length){ el.innerHTML=`<div style="text-align:center;padding:30px;color:var(--tx3);font-size:.8rem">${t('empty_notes')}</div>`; return; }
+  el.innerHTML=notes.filter(n=>!n.folder).map(noteCard).join('');
+}
+function renderFolders(){
+  const folders=S.folders, notes=S.notes;
+  const el=document.getElementById('folders-list');
+  if(!folders.length){ el.innerHTML=''; return; }
+  el.innerHTML=`<div class="grid-3" style="margin-bottom:10px">` +
+    folders.map(f=>{
+      const count=notes.filter(n=>n.folder===f.id).length;
+      return `<div class="folder-card" onclick="showFolder('${f.id}')">
+        <span style="font-size:1.4rem">📁</span>
+        <div><div style="font-weight:700;font-size:.82rem;color:var(--tx)">${esc(f.name)}</div>
+        <div style="font-size:.6rem;color:var(--tx3);font-family:var(--fm)">${count} notes</div></div>
+        <button onclick="event.stopPropagation();deleteFolder('${f.id}')" style="margin-left:auto;background:none;border:none;color:var(--tx3);cursor:pointer;font-size:.8rem">🗑</button>
+      </div>`;
+    }).join('') + '</div>';
+}
+function noteCard(n){
+  return `<div class="note-card" onclick="openNote('${n.id}')">
+    <div style="font-weight:700;font-size:.82rem;color:var(--tx);margin-bottom:4px">${esc(n.title)}</div>
+    <div style="font-size:.7rem;color:var(--tx2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5">${esc((n.content||'').slice(0,120))}</div>
+    <div style="font-size:.58rem;color:var(--tx3);margin-top:6px;font-family:var(--fm)">${(n.created||'').slice(0,10)}</div>
+  </div>`;
+}
+function showFolder(fid){
+  const notes=S.notes.filter(n=>n.folder===fid);
+  const f=S.folders.find(x=>x.id===fid)||{name:'Folder'};
+  const el=document.getElementById('notes-list');
+  if(!notes.length){ el.innerHTML=`<div style="text-align:center;padding:20px;color:var(--tx3);font-size:.8rem">Folder "${esc(f.name)}" is empty.</div>`; return; }
+  el.innerHTML=`<div style="font-size:.75rem;font-weight:700;color:var(--ac);margin-bottom:8px">📁 ${esc(f.name)}</div>`+
+    `<div class="grid-2">${notes.map(noteCard).join('')}</div>`;
+}
+function openNote(id){
+  const n=S.notes.find(x=>x.id===id); if(!n) return;
+  document.getElementById('note-view-title').textContent=n.title;
+  document.getElementById('note-view-content').textContent=n.content||'';
+  document.getElementById('note-view-del').onclick=()=>{deleteNote(id);closeModal('modal-note-view');};
+  openModal('modal-note-view');
+}
+function deleteNote(id){ S.notes=S.notes.filter(n=>n.id!==id); renderNotes(); toast('🗑 Deleted','Note removed'); }
+function deleteFolder(id){
+  if(!confirm('Delete folder and all its notes?')) return;
+  S.folders=S.folders.filter(f=>f.id!==id);
+  S.notes=S.notes.filter(n=>n.folder!==id);
+  renderNotes(); toast('🗑 Deleted','Folder removed');
+}
+function openNewFolderModal(){ openModal('modal-folder'); setTimeout(()=>document.getElementById('folder-name-inp').focus(),100); }
+function openNewNoteModal(){
+  const sel=document.getElementById('note-folder-sel');
+  sel.innerHTML='<option value="">— No folder —</option>'+S.folders.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
+  openModal('modal-note'); setTimeout(()=>document.getElementById('note-title-inp').focus(),100);
+}
+function createFolder(){
+  const name=document.getElementById('folder-name-inp').value.trim();
+  if(!name){toast('⚠️','Enter a name');return;}
+  const folders=S.folders; folders.push({id:uid(),name,created:now8601()}); S.folders=folders;
+  closeModal('modal-folder'); document.getElementById('folder-name-inp').value='';
+  renderNotes(); playSuccess(); toast('📁 Created',name);
+}
+function createNote(){
+  const title=document.getElementById('note-title-inp').value.trim();
+  const content=document.getElementById('note-content-inp').value;
+  const folder=document.getElementById('note-folder-sel').value;
+  if(!title){toast('⚠️','Enter a title');return;}
+  const notes=S.notes;
+  notes.push({id:uid(),title,content,folder:folder||null,created:now8601()});
+  S.notes=notes;
+  closeModal('modal-note');
+  document.getElementById('note-title-inp').value='';
+  document.getElementById('note-content-inp').value='';
+  renderNotes(); playSuccess(); toast('📝 Saved',title);
+}
+
+// ── LINKS ──
+function renderLinks(){
+  const links=S.links;
+  const el=document.getElementById('links-list');
+  if(!links.length){ el.innerHTML=`<div style="text-align:center;padding:30px;color:var(--tx3);font-size:.8rem">${t('empty_links')}</div>`; return; }
+  el.innerHTML=links.map(l=>`
+    <div class="url-item">
+      <div class="url-favicon">🔗</div>
+      <div style="flex:1;overflow:hidden">
+        <div style="font-weight:600;font-size:.78rem;color:var(--tx)">${esc(l.name||l.url)}</div>
+        <a href="${esc(l.url)}" target="_blank" style="font-size:.62rem;color:var(--ac);text-decoration:none;font-family:var(--fm)">${esc(l.url.slice(0,60))}</a>
+      </div>
+      <button onclick="deleteLink('${l.id}')" style="background:none;border:none;color:var(--tx3);cursor:pointer">🗑</button>
+    </div>`).join('');
+}
+function addLink(){
+  const url=document.getElementById('link-url-inp').value.trim();
+  const name=document.getElementById('link-name-inp').value.trim();
+  if(!url||!url.startsWith('http')){toast('⚠️','Enter a valid URL');return;}
+  const links=S.links; links.push({id:uid(),url,name:name||url,created:now8601()}); S.links=links;
+  document.getElementById('link-url-inp').value=''; document.getElementById('link-name-inp').value='';
+  renderLinks(); playSuccess(); toast('🔗 Saved',name||url.slice(0,40));
+}
+function deleteLink(id){ S.links=S.links.filter(l=>l.id!==id); renderLinks(); }
+
+// ── AI ENGINE ──
+let curProvider = LS.get('elite_config',{}).provider||'groq';
+async function callAI(prompt, system=''){
+  const cfg=S.config;
+  if(curProvider==='groq'){
+    const key=cfg.groqKey||''; if(!key) throw new Error('No Groq API key. Configure in Settings.');
+    const model=cfg.groqModel||'llama-3.3-70b-versatile';
+    const msgs=[];
+    if(system) msgs.push({role:'system',content:system});
+    msgs.push({role:'user',content:prompt});
+    const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model,max_tokens:2048,messages:msgs}),signal:AbortSignal.timeout(25000)
+    });
+    const d=await r.json(); if(d.error) throw new Error(d.error.message);
+    return d.choices?.[0]?.message?.content||'';
+  } else {
+    const key=cfg.geminiKey||''; if(!key) throw new Error('No Gemini API key. Configure in Settings.');
+    const model='gemini-2.0-flash';
+    const parts=[]; if(system) parts.push({text:'SYSTEM: '+system+'\n\n'});
+    parts.push({text:prompt});
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{role:'user',parts}]}),signal:AbortSignal.timeout(25000)
+    });
+    const d=await r.json(); if(d.error) throw new Error(d.error.message);
+    return d.candidates?.[0]?.content?.parts?.[0]?.text||'';
+  }
+}
+function setAIProvider(p){
+  curProvider=p; const cfg=S.config; cfg.provider=p; S.config=cfg;
+  document.getElementById('prov-groq').classList.toggle('on',p==='groq');
+  document.getElementById('prov-gemini').classList.toggle('on',p==='gemini');
+}
+
+// ── SITE AUDIT ──
+async function runAudit(){
+  const url=document.getElementById('audit-url').value.trim();
+  if(!url||!url.startsWith('http')){toast('⚠️','Enter a valid URL');return;}
+  const btn=document.getElementById('audit-btn');
+  btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const res=document.getElementById('audit-results');
+  res.innerHTML='<div style="text-align:center;padding:20px"><div class="spinner"></div></div>';
+  try{
+    const prompt=`Perform a comprehensive 360° SEO & AdSense readiness audit for: ${url}
+
+    Return a JSON object with this EXACT structure (no markdown, no backticks):
+    {"scores":{"seo":75,"performance":68,"adsense":82,"content":70},"issues":["issue1","issue2","issue3","issue4","issue5"],"opportunities":["opp1","opp2","opp3"],"summary":"Brief overall assessment"}`;
+    const raw=await callAI(prompt,'You are an expert SEO and AdSense auditor. Respond ONLY with valid JSON, no markdown.');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    const data=JSON.parse(clean);
+    saveHistory('audit',`Audit: ${url}`,data);
+    res.innerHTML=renderAuditResults(url,data);
+    playSuccess();
+  }catch(e){
+    res.innerHTML=`<div class="panel"><div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div></div>`;
+  }
+  btn.innerHTML=`<span data-i18n="btn_analyze">${t('btn_analyze')}</span>`; btn.disabled=false;
+}
+function renderAuditResults(url,d){
+  const scores=d.scores||{}; const scoreKeys=[['seo','SEO'],['performance','Performance'],['adsense','AdSense'],['content','Content']];
+  const getColor=n=>n>=80?'var(--ac)':n>=60?'var(--amber)':'var(--red)';
+  return `<div class="panel animate-in">
+    <div class="panel-title">📊 Audit Results · ${esc(url)}</div>
+    <div class="grid-2" style="margin-bottom:16px">
+      ${scoreKeys.map(([k,l])=>`<div class="stat-card"><div class="stat-num" style="color:${getColor(scores[k]||0)}">${scores[k]||0}<span style="font-size:.7rem">%</span></div><div class="stat-lbl">${l}</div></div>`).join('')}
+    </div>
+    ${d.issues?.length?`<div style="margin-bottom:12px"><div style="font-weight:700;font-size:.78rem;color:var(--red);margin-bottom:8px">⚠️ Issues Found</div>${d.issues.map(i=>`<div style="font-size:.75rem;padding:6px 10px;background:rgba(239,68,68,.08);border-left:3px solid var(--red);border-radius:4px;margin-bottom:4px;color:var(--tx)">${esc(i)}</div>`).join('')}</div>`:''}
+    ${d.opportunities?.length?`<div><div style="font-weight:700;font-size:.78rem;color:var(--ac);margin-bottom:8px">💡 Opportunities</div>${d.opportunities.map(o=>`<div style="font-size:.75rem;padding:6px 10px;background:rgba(0,212,170,.08);border-left:3px solid var(--ac);border-radius:4px;margin-bottom:4px;color:var(--tx)">${esc(o)}</div>`).join('')}</div>`:''}
+    ${d.summary?`<div style="font-size:.75rem;color:var(--tx2);margin-top:12px;padding:10px;background:var(--bg3);border-radius:var(--r)">💬 ${esc(d.summary)}</div>`:''}
+  </div>`;
+}
+
+// ── TITLE OPTIMIZER ──
+async function optimizeTitles(){
+  const topic=document.getElementById('title-topic').value.trim();
+  if(!topic){toast('⚠️','Enter a topic or title');return;}
+  const btn=document.getElementById('title-btn'); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const res=document.getElementById('title-results');
+  res.innerHTML='<div style="text-align:center;padding:20px"><div class="spinner"></div></div>';
+  try{
+    const prompt=`Generate 5 high-CTR title and meta description variations for: "${topic}"
+    
+    Return ONLY a JSON array: [{"title":"...","meta":"...","score":85,"reason":"..."}]`;
+    const raw=await callAI(prompt,'You are a CTR optimization expert. Return ONLY valid JSON array, no markdown.');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    const data=JSON.parse(clean);
+    res.innerHTML=`<div class="panel animate-in">${data.map((item,i)=>`
+      <div style="padding:14px;border:1px solid var(--bo);border-radius:var(--r);margin-bottom:10px;background:var(--bg3)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="font-family:var(--fm);font-size:.6rem;color:var(--tx3)">#${i+1}</span>
+          <span class="tag" style="background:rgba(0,212,170,.1);color:var(--ac)">${item.score||'—'}%</span>
+        </div>
+        <div style="font-weight:700;font-size:.85rem;color:var(--ac);margin-bottom:4px">${esc(item.title||'')}</div>
+        <div style="font-size:.72rem;color:var(--tx2);margin-bottom:6px">${esc(item.meta||'')}</div>
+        ${item.reason?`<div style="font-size:.65rem;color:var(--tx3)">${esc(item.reason)}</div>`:''}
+        <button onclick="navigator.clipboard.writeText('${esc(item.title||'').replace(/'/g,"\\'")}');toast('📋','Copied!')" class="btn bsm" style="margin-top:8px">📋 Copy</button>
+      </div>`).join('')}</div>`;
+    saveHistory('titles',`Titles: ${topic.slice(0,40)}`,data);
+    playSuccess();
+  }catch(e){
+    res.innerHTML=`<div class="panel"><div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div></div>`;
+  }
+  btn.innerHTML=`<span>${t('btn_generate')}</span>`; btn.disabled=false;
+}
+
+// ── COMPETITOR CLASH ──
+async function runCompetitor(){
+  const url=document.getElementById('comp-url').value.trim();
+  const niche=document.getElementById('comp-niche').value.trim();
+  if(!url||!niche){toast('⚠️','Enter URL and niche');return;}
+  const btn=document.getElementById('comp-btn'); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const res=document.getElementById('comp-results');
+  res.innerHTML='<div style="text-align:center;padding:20px"><div class="spinner"></div></div>';
+  try{
+    const prompt=`Competitive analysis for ${url} in the "${niche}" niche vs industry giants.
+    Return ONLY JSON: {"gaps":[{"area":"...","yourStatus":"...","giantStatus":"...","action":"..."}],"strengths":["..."],"quickWins":["..."]}`;
+    const raw=await callAI(prompt,'You are a competitive SEO strategist. Return ONLY valid JSON.');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    const data=JSON.parse(clean);
+    res.innerHTML=`<div class="panel animate-in">
+      <div class="panel-title">⚔️ Competitive Analysis · ${esc(url)}</div>
+      ${data.strengths?.length?`<div style="margin-bottom:12px"><div style="font-weight:700;font-size:.78rem;color:var(--ac);margin-bottom:6px">💪 Your Strengths</div>${data.strengths.map(s=>`<div class="tag" style="margin-right:4px;margin-bottom:4px">${esc(s)}</div>`).join('')}</div>`:''}
+      ${data.gaps?.length?`<div style="margin-bottom:12px"><div style="font-weight:700;font-size:.78rem;color:var(--amber);margin-bottom:8px">📊 Competitive Gaps</div>
+        <table style="width:100%;font-size:.7rem;border-collapse:collapse">${data.gaps.map(g=>`
+          <tr style="border-bottom:1px solid var(--bo)">
+            <td style="padding:8px 6px;font-weight:600;color:var(--tx)">${esc(g.area)}</td>
+            <td style="padding:8px 6px;color:var(--red)">${esc(g.yourStatus)}</td>
+            <td style="padding:8px 6px;color:var(--ac)">${esc(g.giantStatus)}</td>
+          </tr>`).join('')}</table></div>`:''}
+      ${data.quickWins?.length?`<div><div style="font-weight:700;font-size:.78rem;color:var(--blue);margin-bottom:6px">⚡ Quick Wins</div>${data.quickWins.map(w=>`<div style="font-size:.73rem;padding:6px 10px;background:rgba(59,130,246,.08);border-left:3px solid var(--blue);border-radius:4px;margin-bottom:4px;color:var(--tx)">${esc(w)}</div>`).join('')}</div>`:''}
+    </div>`;
+    saveHistory('competitor',`Competitor: ${url}`,data);
+    playSuccess();
+  }catch(e){
+    res.innerHTML=`<div class="panel"><div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div></div>`;
+  }
+  btn.innerHTML=`<span>${t('btn_analyze')}</span>`; btn.disabled=false;
+}
+
+// ── ELITE EXTRAS ──
+function showExtraTab(tab){
+  ['schema','voice','cannibal'].forEach(t=>{
+    document.getElementById('extra-'+t).style.display=t===tab?'':'none';
+    document.getElementById('etab-'+t).classList.toggle('on',t===tab);
+  });
+}
+async function genSchema(){
+  const inp=document.getElementById('schema-inp').value.trim();
+  const type=document.getElementById('schema-type').value;
+  if(!inp){toast('⚠️','Enter content');return;}
+  const btn=document.getElementById('schema-btn'); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const res=document.getElementById('schema-results');
+  try{
+    const raw=await callAI(`Generate a complete JSON-LD schema markup of type "${type}" for this content: ${inp}\nReturn ONLY the JSON-LD code, no explanation.`);
+    const code=raw.replace(/```json|```/g,'').trim();
+    res.innerHTML=`<div style="background:var(--bg3);border:1px solid var(--bo);border-radius:var(--r);padding:12px;position:relative">
+      <button onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);toast('📋','Copied!')" class="btn bsm" style="position:absolute;top:8px;right:8px">📋</button>
+      <pre style="font-family:var(--fm);font-size:.65rem;color:var(--ac);white-space:pre-wrap;overflow:auto;max-height:280px">${esc(code)}</pre>
+    </div>`;
+    playSuccess();
+  }catch(e){ res.innerHTML=`<div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div>`; }
+  btn.innerHTML=`<span>${t('btn_generate')}</span>`; btn.disabled=false;
+}
+async function genVoice(){
+  const kw=document.getElementById('voice-kw').value.trim();
+  if(!kw){toast('⚠️','Enter keyword');return;}
+  const btn=document.getElementById('voice-btn'); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const res=document.getElementById('voice-results');
+  try{
+    const raw=await callAI(`Optimize content for voice search for the keyword: "${kw}". 
+    Provide: 5 conversational question variations, featured snippet optimization, and a voice-optimized paragraph.
+    Format as JSON: {"questions":["..."],"snippet":"...","paragraph":"..."}`,'Return ONLY valid JSON.');
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    res.innerHTML=`<div class="card animate-in">
+      ${data.questions?.length?`<div style="margin-bottom:12px"><div style="font-weight:700;font-size:.75rem;color:var(--ac);margin-bottom:6px">🎤 Voice Questions</div>${data.questions.map(q=>`<div style="font-size:.73rem;padding:6px 10px;background:var(--bg3);border-radius:var(--rsm);margin-bottom:4px;color:var(--tx)">${esc(q)}</div>`).join('')}</div>`:''}
+      ${data.snippet?`<div style="margin-bottom:12px"><div style="font-weight:700;font-size:.75rem;color:var(--blue);margin-bottom:4px">📌 Featured Snippet</div><div style="font-size:.73rem;color:var(--tx2)">${esc(data.snippet)}</div></div>`:''}
+    </div>`;
+    playSuccess();
+  }catch(e){ res.innerHTML=`<div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div>`; }
+  btn.innerHTML=`<span>${t('btn_generate')}</span>`; btn.disabled=false;
+}
+async function checkCannibal(){
+  const u1=document.getElementById('cannibal-url1').value.trim();
+  const u2=document.getElementById('cannibal-url2').value.trim();
+  if(!u1||!u2){toast('⚠️','Enter both URLs');return;}
+  const btn=document.getElementById('cannibal-btn'); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const res=document.getElementById('cannibal-results');
+  try{
+    const raw=await callAI(`Analyze potential keyword cannibalization between these two pages:
+    URL1: ${u1}
+    URL2: ${u2}
+    Return JSON: {"riskLevel":"high|medium|low","overlappingTopics":["..."],"recommendation":"...","primaryPage":"url1|url2"}`,'Return ONLY valid JSON.');
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    const riskColor={'high':'var(--red)','medium':'var(--amber)','low':'var(--ac)'}[data.riskLevel]||'var(--ac)';
+    res.innerHTML=`<div class="card animate-in">
+      <div style="text-align:center;margin-bottom:12px">
+        <div style="font-family:var(--fm);font-size:1.4rem;font-weight:700;color:${riskColor}">${(data.riskLevel||'').toUpperCase()}</div>
+        <div style="font-size:.65rem;color:var(--tx3)">Cannibalization Risk</div>
+      </div>
+      ${data.overlappingTopics?.length?`<div style="margin-bottom:10px"><div style="font-weight:700;font-size:.73rem;margin-bottom:6px;color:var(--tx)">🎯 Overlapping Topics</div>${data.overlappingTopics.map(t=>`<span class="tag amber" style="margin-right:4px;margin-bottom:4px">${esc(t)}</span>`).join('')}</div>`:''}
+      ${data.recommendation?`<div style="font-size:.73rem;color:var(--tx2);padding:10px;background:var(--bg3);border-radius:var(--rsm)">${esc(data.recommendation)}</div>`:''}
+    </div>`;
+    playSuccess();
+  }catch(e){ res.innerHTML=`<div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div>`; }
+  btn.innerHTML=`<span>${t('btn_analyze')}</span>`; btn.disabled=false;
+}
+
+// ── RSS ──
+const RSS_DEFAULTS=[
+  {id:'search_engine_land',name:'Search Engine Land',url:'https://searchengineland.com/feed',active:true},
+  {id:'moz',name:'Moz Blog',url:'https://moz.com/blog/feed',active:true},
+  {id:'ahref',name:'Ahrefs Blog',url:'https://ahrefs.com/blog/feed',active:true},
+  {id:'semrush',name:'Semrush Blog',url:'https://www.semrush.com/blog/feed/',active:true},
+  {id:'techcrunch',name:'TechCrunch',url:'https://techcrunch.com/feed/',active:true},
+  {id:'wired',name:'Wired',url:'https://www.wired.com/feed/rss',active:false},
+];
+function getRSSFeeds(){
+  const cfg=S.config; if(!cfg.rssFeeds||!cfg.rssFeeds.length){cfg.rssFeeds=[...RSS_DEFAULTS];S.config=cfg;} return cfg.rssFeeds;
+}
+let _rssLoaded=false, _rssItems=[];
+async function loadRSSFeed(){
+  const feeds=getRSSFeeds().filter(f=>f.active);
+  const el=document.getElementById('rss-list');
+  const loadEl=document.getElementById('rss-loading');
+  if(loadEl) loadEl.style.display='block';
+  if(el) el.innerHTML='';
+  let items=[];
+  // Try Reddit JSON (no CORS)
+  const subs=['SEO','bigseo','juststart'];
+  for(const sub of subs){
+    try{
+      const r=await fetch(`https://www.reddit.com/r/${sub}.json?limit=8&raw_json=1`,{signal:AbortSignal.timeout(5000)});
+      if(!r.ok)continue;
+      const d=await r.json();
+      (d.data?.children||[]).filter(p=>!p.data.stickied&&p.data.score>5).slice(0,5).forEach(p=>{
+        items.push({title:p.data.title,link:'https://reddit.com'+p.data.permalink,
+          date:new Date(p.data.created_utc*1000).toISOString(),source:'r/'+p.data.subreddit,
+          sourceId:p.data.subreddit,score:p.data.score});
+      });
+    }catch{}
+  }
+  // Try allorigins for RSS feeds
+  if(items.length<5){
+    for(const feed of feeds.slice(0,3)){
+      try{
+        const r=await fetch('https://api.allorigins.win/get?url='+encodeURIComponent(feed.url),{signal:AbortSignal.timeout(7000)});
+        if(!r.ok)continue;
+        const d=await r.json();
+        if(!d.contents)continue;
+        const xml=new DOMParser().parseFromString(d.contents,'text/xml');
+        [...xml.querySelectorAll('item,entry')].slice(0,6).forEach(el=>{
+          const title=(el.querySelector('title')?.textContent||'').trim();
+          const link=(el.querySelector('link')?.textContent||el.querySelector('link')?.getAttribute('href')||'').trim();
+          const date=el.querySelector('pubDate,published')?.textContent||new Date().toISOString();
+          if(title&&link) items.push({title,link,date,source:feed.name,sourceId:feed.id});
+        });
+      }catch{}
+    }
+  }
+  // HackerNews fallback
+  if(!items.length){
+    try{
+      const ids=await (await fetch('https://hacker-news.firebaseio.com/v0/topstories.json',{signal:AbortSignal.timeout(4000)})).json();
+      const stories=await Promise.allSettled((ids||[]).slice(0,8).map(id=>
+        fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`,{signal:AbortSignal.timeout(3000)}).then(r=>r.json())
+      ));
+      stories.filter(s=>s.status==='fulfilled'&&s.value?.title).forEach(s=>{
+        items.push({title:s.value.title,link:s.value.url||`https://news.ycombinator.com/item?id=${s.value.id}`,
+          date:new Date((s.value.time||0)*1000).toISOString(),source:'HackerNews',sourceId:'hn',score:s.value.score||0});
+      });
+    }catch{}
+  }
+  items=items.filter((it,i,a)=>a.findIndex(x=>x.title===it.title)===i).slice(0,20);
+  _rssItems=items; _rssLoaded=true;
+  if(loadEl) loadEl.style.display='none';
+  renderRSSItems('all');
+  renderDashRSSPreview();
+  // Update chips
+  const chips=document.getElementById('rss-source-chips');
+  if(chips){
+    const sources=[...new Set(items.map(i=>i.source))];
+    chips.innerHTML=`<button class="chip on" onclick="filterRSS('all')" id="rss-chip-all">📋 All</button>`+
+      sources.map(s=>`<button class="chip" onclick="filterRSS('${esc(s.replace(/'/g,'`'))}')">${esc(s)}</button>`).join('');
+  }
+}
+function filterRSS(source){
+  document.querySelectorAll('#rss-source-chips .chip').forEach(c=>c.classList.remove('on'));
+  const btn=document.querySelector(`#rss-source-chips .chip[onclick*="${source==='all'?'filterRSS(\'all\')':''}"]`);
+  if(source==='all') document.getElementById('rss-chip-all')?.classList.add('on');
+  renderRSSItems(source);
+}
+function renderRSSItems(source){
+  const el=document.getElementById('rss-list'); if(!el)return;
+  const items=source==='all'?_rssItems:_rssItems.filter(i=>i.source===source||i.sourceId===source);
+  if(!items.length){el.innerHTML=`<div style="text-align:center;padding:30px;color:var(--tx3);font-size:.8rem">No news loaded. Check your internet connection.</div>`;return;}
+  el.innerHTML=items.map(item=>`
+    <div class="rss-item animate-in">
+      <a href="${esc(item.link)}" target="_blank" rel="noopener">${esc(item.title)}</a>
+      <div class="rss-meta">${esc(item.source)} · ${(item.date||'').slice(0,10)}${item.score?` · ▲${item.score}`:''}</div>
+    </div>`).join('');
+}
+function renderDashRSSPreview(){
+  const cfg=S.config; const el=document.getElementById('dash-rss-preview');
+  if(!el)return;
+  if(!cfg.dashRSS||!_rssItems.length){el.style.display='none';return;}
+  el.style.display='block';
+  el.innerHTML=`<div style="font-size:.7rem;font-weight:700;color:var(--tx3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em">📡 Latest News</div>`+
+    _rssItems.slice(0,3).map(i=>`<a href="${esc(i.link)}" target="_blank" style="display:block;font-size:.73rem;color:var(--tx);text-decoration:none;padding:6px 0;border-bottom:1px solid var(--bo)">${esc(i.title.slice(0,70))}</a>`).join('');
+}
+
+// ── RSS SETTINGS ──
+function renderRSSFeedsList(){
+  const feeds=getRSSFeeds();
+  const el=document.getElementById('rss-feeds-list'); if(!el)return;
+  el.innerHTML=feeds.map(f=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bo)">
+      <label class="toggle"><input type="checkbox" ${f.active?'checked':''} onchange="toggleRSSFeed('${f.id}',this.checked)"><div class="toggle-track"><div class="toggle-knob"></div></div></label>
+      <div style="flex:1;overflow:hidden">
+        <div style="font-weight:600;font-size:.76rem;color:var(--tx)">${esc(f.name)}</div>
+        <div style="font-size:.58rem;color:var(--tx3);font-family:var(--fm)">${esc(f.url.slice(0,50))}</div>
+      </div>
+      <button onclick="removeRSSFeed('${f.id}')" style="background:none;border:none;color:var(--tx3);cursor:pointer">✕</button>
+    </div>`).join('');
+}
+function toggleRSSFeed(id,v){ const cfg=S.config; cfg.rssFeeds=getRSSFeeds().map(f=>f.id===id?{...f,active:v}:f); S.config=cfg; _rssLoaded=false; }
+function removeRSSFeed(id){ const cfg=S.config; cfg.rssFeeds=getRSSFeeds().filter(f=>f.id!==id); S.config=cfg; renderRSSFeedsList(); _rssLoaded=false; }
+function addRSSFeed(){
+  const url=document.getElementById('rss-new-url').value.trim();
+  const name=document.getElementById('rss-new-name').value.trim();
+  if(!url||!url.startsWith('http')){toast('⚠️','Enter valid URL');return;}
+  const cfg=S.config; const feeds=getRSSFeeds();
+  feeds.push({id:uid(),name:name||url.split('/')[2]||'Feed',url,active:true});
+  cfg.rssFeeds=feeds; S.config=cfg;
+  document.getElementById('rss-new-url').value=''; document.getElementById('rss-new-name').value='';
+  renderRSSFeedsList(); _rssLoaded=false; toast('📡 Added','RSS feed added');
+}
+function toggleDashRSS(v){ const cfg=S.config; cfg.dashRSS=v; S.config=cfg; renderDashRSSPreview(); }
+
+// ── HISTORY ──
+function saveHistory(type,title,data){
+  const hist=S.history;
+  hist.unshift({id:uid(),type,title,data,created:now8601()});
+  S.history=hist.slice(0,10);
+}
+function renderHistory(){
+  const hist=S.history;
+  const el=document.getElementById('history-list'); if(!el)return;
+  if(!hist.length){el.innerHTML=`<div style="text-align:center;padding:40px;color:var(--tx3);font-size:.8rem">${t('empty_history')}</div>`;return;}
+  const icons={audit:'📊',titles:'✍️',competitor:'⚔️'};
+  el.innerHTML=hist.map(h=>`
+    <div class="panel" style="display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s" 
+      onmouseover="this.style.borderColor='var(--ac)'" onmouseout="this.style.borderColor='var(--bo)'">
+      <span style="font-size:1.4rem">${icons[h.type]||'📋'}</span>
+      <div style="flex:1;overflow:hidden">
+        <div style="font-weight:700;font-size:.82rem;color:var(--tx)">${esc(h.title)}</div>
+        <div style="font-size:.62rem;color:var(--tx3);font-family:var(--fm)">${(h.created||'').slice(0,16)}</div>
+      </div>
+      <span class="tag">${esc(h.type)}</span>
+    </div>`).join('');
+}
+
+// ── AI CHAT ──
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-panel').classList.toggle('open',chatOpen);
+}
+async function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim(); if(!msg)return;
+  inp.value='';
+  appendChatMsg(msg,'user');
+  const typing=appendChatMsg('…','bot'); typing.classList.add('pulse');
+  const system=`You are the Elite SEO AI Agent for the Elite Web SEO DUVI application. You are an expert in SEO, AdSense, WordPress, and content strategy. Be concise, professional, and helpful. Current language: ${curLang}.`;
+  try{
+    const res=await callAI(msg,system);
+    typing.textContent=res; typing.classList.remove('pulse');
+  }catch(e){
+    typing.textContent='Error: '+e.message; typing.classList.remove('pulse');
+    typing.style.color='var(--red)';
+  }
+  document.getElementById('chat-messages').scrollTop=999999;
+}
+function appendChatMsg(text,role){
+  const wrap=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='chat-msg '+role;
+  div.textContent=text;
+  wrap.appendChild(div);
+  wrap.scrollTop=999999;
+  return div;
+}
+function startVoice(){
+  if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){toast('⚠️','Voice not supported');return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const r=new SR(); r.lang=curLang==='es'?'es-ES':curLang==='zh'?'zh-CN':'en-US';
+  const btn=document.getElementById('voice-btn'); btn.style.color='var(--red)';
+  r.onresult=e=>{document.getElementById('chat-input').value=e.results[0][0].transcript;};
+  r.onend=()=>{btn.style.color='';};
+  r.start();
+}
+
+// ── LAB ──
+let labType='html', labCode='', labInBiblio=false;
+const WIDGET_BASE=`<div class="widget-app" id="widgetApp">
+  <div class="widget-header">
+    <div class="widget-title">My Widget</div>
+    <button class="widget-fullscreen" onclick="toggleWidgetFullscreen()">⛶</button>
+  </div>
+  <div class="widget-body">
+    <!-- Dynamic content here -->
+  </div>
+</div>
+<style>
+.widget-app{width:100%;height:100%;display:flex;flex-direction:column;box-sizing:border-box;background:#000;color:#fff;font-family:system-ui;}
+.widget-header{padding:10px;font-size:16px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;align-items:center;}
+.widget-title{text-shadow:0 0 8px #00eaff;}
+.widget-fullscreen{padding:6px 10px;border-radius:6px;border:1px solid #00eaffaa;background:linear-gradient(135deg,#00eaff,#00c3ff);color:#001018;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 0 12px #00eaff55;}
+.widget-body{flex:1;overflow:auto;padding:10px;}
+</style>
+
+<div class="modal-overlay" id="modal-custom-btn">
+  <div class="modal-box" style="max-width:460px">
+    <div class="modal-title">🔗 Create Custom Button</div>
+    <div class="fg">
+      <label>Label</label>
+      <input class="inp" id="cb-title" placeholder="My site..." oninput="previewCustomBtn()"/>
+    </div>
+    <div class="fg">
+      <label>URL</label>
+      <input class="inp" id="cb-url" type="url" placeholder="https://..." oninput="autoFillCustomBtn()"/>
+    </div>
+    <div class="fg">
+      <label>Emoji / Icon</label>
+      <input class="inp" id="cb-emoji" placeholder="🔗" maxlength="2" oninput="previewCustomBtn()" style="width:72px"/>
+    </div>
+    <div class="grid-2">
+      <div class="fg">
+        <label>Background</label>
+        <input type="color" class="inp" id="cb-bg" value="#00d4aa" oninput="previewCustomBtn()" style="height:38px;padding:2px 4px;cursor:pointer"/>
+      </div>
+      <div class="fg">
+        <label>Text color</label>
+        <input type="color" class="inp" id="cb-fg" value="#000000" oninput="previewCustomBtn()" style="height:38px;padding:2px 4px;cursor:pointer"/>
+      </div>
+    </div>
+    <div class="fg">
+      <label>Shape</label>
+      <div style="display:flex;gap:6px">
+        <span class="chip on" id="cb-shape-pill" onclick="setCbShape('pill')">💊 Pill</span>
+        <span class="chip" id="cb-shape-rect" onclick="setCbShape('rect')">▭ Rect</span>
+        <span class="chip" id="cb-shape-circle" onclick="setCbShape('circle')">○ Circle</span>
+      </div>
+      <input type="hidden" id="cb-shape" value="pill"/>
+    </div>
+    <div class="fg">
+      <label>Preview</label>
+      <div id="cb-preview" style="padding:12px;background:var(--bg3);border:1px solid var(--bo);border-radius:var(--r);display:flex;justify-content:center;min-height:44px;align-items:center"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal('modal-custom-btn')">Cancel</button>
+      <button class="btn bp" onclick="saveCustomBtn()">Create</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function initWidget(){ console.log("Widget loaded"); }
+function toggleWidgetFullscreen(){const el=document.getElementById("widgetApp");if(!document.fullscreenElement)el.requestFullscreen();else document.exitFullscreen();}
+initWidget();
+<\/script>`;
+const LAB_SYSTEM=`You are an expert HTML widget generator for the Elite Web SEO DUVI application.
+Generate ONLY clean, complete, functional HTML code without explanations or markdown.
+
+MANDATORY RULES:
+- Use this base structure: container <div class="widget-app" id="widgetApp">, header <div class="widget-header"> with title + fullscreen button, body <div class="widget-body">
+- CSS: box-sizing:border-box, background:#000, color:#fff, font-family:system-ui
+- Holographic title shadow: text-shadow:0 0 8px #00eaff
+- Fullscreen button: toggleWidgetFullscreen() using requestFullscreen()
+- Include initWidget() function in JS
+- No external dependencies, vanilla JS only
+- Responsive, occupies full area
+
+Generate the widget for: `;
+function labTab(tab){
+  ['ai','manual','biblio'].forEach(t=>{
+    document.getElementById('lab-'+t+'-panel').style.display=t===tab?'':'none';
+    document.getElementById('lab-tab-'+t).classList.toggle('on',t===tab);
+  });
+  if(tab==='biblio')renderBiblio();
+}
+function labSetType(type){
+  labType=type;
+  ['html','js','css'].forEach(t=>document.getElementById('lab-'+t).classList.toggle('active',t===type));
+}
+function insertWidgetTemplate(){
+  labSetType('html');
+  document.getElementById('lab-prompt').value='';
+  document.getElementById('lab-prompt').placeholder='Describe your widget: what it does, colors, data it shows...';
+  toast('🧩 Widget Mode','Write what your widget should do, then click Generate',2500);
+}
+async function labGenerate(){
+  const prompt=document.getElementById('lab-prompt').value.trim();
+  if(!prompt){toast('⚠️','Enter a prompt');return;}
+  const out=document.getElementById('lab-output');
+  out.textContent='Generating…';
+  document.getElementById('lab-actions').style.display='none';
+  document.getElementById('lab-preview').style.display='none';
+  try{
+    const fullPrompt=labType==='html'?LAB_SYSTEM+prompt:`Generate ONLY ${labType.toUpperCase()} code, no explanations:\n${prompt}`;
+    const code=await callAI(fullPrompt);
+    labCode=code.replace(/^```[\w]*\n?/gm,'').replace(/```$/gm,'').trim();
+    out.textContent=labCode;
+    document.getElementById('lab-actions').style.display='flex';
+    if(labType==='html'){
+      document.getElementById('lab-frame').srcdoc=labCode;
+      document.getElementById('lab-preview').style.display='block';
+    }
+    playSuccess();
+  }catch(e){ out.textContent='❌ '+e.message; }
+}
+function labPreviewToggle(){
+  const p=document.getElementById('lab-preview');
+  p.style.display=p.style.display==='none'?'block':'none';
+  if(p.style.display==='block') document.getElementById('lab-frame').srcdoc=labCode;
+}
+function labCopy(){ navigator.clipboard.writeText(labCode); toast('📋','Copied!'); }
+function labManualRun(){
+  const code=document.getElementById('lab-manual-code').value;
+  if(!code){toast('⚠️','Enter code');return;}
+  labCode=code;
+  document.getElementById('lab-frame').srcdoc=code;
+  document.getElementById('lab-preview').style.display='block';
+  labTab('manual');
+}
+function labSaveToBiblio(fromManual=false){
+  if(fromManual) labCode=document.getElementById('lab-manual-code').value;
+  if(!labCode){toast('⚠️','No code to save');return;}
+  document.getElementById('biblio-save-name').value='';
+  openModal('modal-biblio-save');
+}
+function confirmSaveBiblio(){
+  const name=document.getElementById('biblio-save-name').value.trim();
+  const cat=document.getElementById('biblio-save-cat').value;
+  if(!name){toast('⚠️','Enter a name');return;}
+  const biblio=S.biblio;
+  biblio.push({id:uid(),title:name,cat,code:labCode,type:labType,created:now8601()});
+  S.biblio=biblio;
+  closeModal('modal-biblio-save');
+  toast('📚 Saved',`${name} · ${cat}`);
+  playSuccess();
+}
+const BIBLIO_CATS=['All','SEO Tools','Widgets','Utilities','Templates','Other'];
+let biblioFilter=null;
+function renderBiblio(){
+  const biblio=S.biblio;
+  const cats=document.getElementById('biblio-cats'); const list=document.getElementById('biblio-list');
+  if(!cats||!list)return;
+  cats.innerHTML=BIBLIO_CATS.map(c=>`<button class="chip ${c==='All'&&!biblioFilter?'on':biblioFilter===c?'on':''}" onclick="setBiblioFilter('${c==='All'?'null':c}')">${c}${c==='All'?` (${biblio.length})`:''}</button>`).join('');
+  const filtered=biblioFilter?biblio.filter(a=>a.cat===biblioFilter):biblio;
+  if(!filtered.length){list.innerHTML=`<div style="text-align:center;padding:30px;color:var(--tx3);font-size:.8rem">No artifacts yet. Generate one in the AI tab!</div>`;return;}
+  list.innerHTML=`<div class="grid-2">`+filtered.map(art=>`
+    <div class="biblio-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div style="font-weight:700;font-size:.8rem;color:var(--tx)">${esc(art.title)}</div>
+        <span class="tag">${esc(art.cat)}</span>
+      </div>
+      <div style="font-size:.6rem;color:var(--tx3);font-family:var(--fm);margin-bottom:8px">${(art.created||'').slice(0,10)} · ${art.type||'html'}</div>
+      <div style="display:flex;gap:4px">
+        <button class="btn bsm" onclick="biblioPreview('${art.id}')">👁</button>
+        <button class="btn bsm" onclick="biblioCopy('${art.id}')">📋</button>
+        <button class="btn br bsm" onclick="biblioDel('${art.id}')">🗑</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+function setBiblioFilter(f){ biblioFilter=f==='null'?null:f; renderBiblio(); }
+function biblioPreview(id){ const art=S.biblio.find(a=>a.id===id); if(!art)return; labCode=art.code; labType=art.type||'html'; document.getElementById('lab-frame').srcdoc=art.code; document.getElementById('lab-preview').style.display='block'; labTab('ai'); }
+function biblioCopy(id){ const art=S.biblio.find(a=>a.id===id); if(art) navigator.clipboard.writeText(art.code); toast('📋','Copied!'); }
+function biblioDel(id){ if(!confirm('Delete this artifact?'))return; S.biblio=S.biblio.filter(a=>a.id!==id); renderBiblio(); toast('🗑','Deleted'); }
+
+// ══ ADMIN TOOLS JS ══
+
+// ── INVOICING ──
+async function generateInvoice(){
+  const client=document.getElementById('inv-client').value.trim();
+  const service=document.getElementById('inv-service').value.trim();
+  const amount=document.getElementById('inv-amount').value||'0';
+  const date=document.getElementById('inv-date').value||new Date().toISOString().slice(0,10);
+  const notes=document.getElementById('inv-notes').value;
+  if(!client||!service){toast('⚠️','Client and service required');return;}
+  const prev=document.getElementById('invoice-preview');
+  prev.textContent='Generating…';
+  try{
+    const prompt=`Generate a professional SEO invoice for:
+Client: ${client}
+Service: ${service}
+Amount: €${amount}
+Date: ${date}
+Notes: ${notes}
+Format as plain text invoice with invoice number, header, itemized services, subtotal, VAT (21%), total, and payment instructions. Use professional language.`;
+    const text=await callAI(prompt,'You are a professional business invoice generator. Return plain text only.');
+    prev.textContent=text;
+    document.getElementById('invoice-actions').style.display='flex';
+    // Save to history
+    const cfg=S.config; if(!cfg.invoices)cfg.invoices=[];
+    cfg.invoices.unshift({id:uid(),client,service,amount,date,text,created:now8601()});
+    S.config=cfg; renderInvHistory();
+    playSuccess(); toast('✅ Invoice generated',client);
+  }catch(e){prev.textContent='❌ '+e.message;}
+}
+function copyInvoice(){navigator.clipboard.writeText(document.getElementById('invoice-preview').textContent);toast('📋','Copied!');}
+function printInvoice(){const w=window.open('','_blank');w.document.write(`<html><head><title>Invoice</title><style>body{font-family:monospace;padding:40px;max-width:700px;margin:auto;white-space:pre-wrap;font-size:13px}@media print{body{padding:20px}}</style></head><body>${document.getElementById('invoice-preview').textContent.replace(/</g,'&lt;')}</body></html>`);w.document.close();w.print();}
+function renderInvHistory(){
+  const el=document.getElementById('inv-history-list');if(!el)return;
+  const inv=(S.config?.invoices||[]).slice(0,8);
+  if(!inv.length){el.textContent='No invoices yet.';return;}
+  el.innerHTML=inv.map(i=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bo)">
+    <div style="flex:1"><div style="font-weight:600;font-size:.78rem">${esc(i.client)}</div><div style="font-size:.62rem;color:var(--tx3)">${i.date} · €${i.amount}</div></div>
+    <button class="btn bsm" onclick="loadInvoice('${i.id}')">Load</button>
+    <button onclick="deleteInvoice('${i.id}')" style="background:none;border:none;color:var(--tx3);cursor:pointer">🗑</button>
+  </div>`).join('');
+}
+function loadInvoice(id){const inv=(S.config?.invoices||[]).find(i=>i.id===id);if(!inv)return;document.getElementById('inv-client').value=inv.client;document.getElementById('inv-service').value=inv.service;document.getElementById('inv-amount').value=inv.amount;document.getElementById('inv-date').value=inv.date;document.getElementById('invoice-preview').textContent=inv.text;document.getElementById('invoice-actions').style.display='flex';}
+function deleteInvoice(id){const cfg=S.config;cfg.invoices=(cfg.invoices||[]).filter(i=>i.id!==id);S.config=cfg;renderInvHistory();}
+
+// ── CONTENT CALENDAR ──
+async function generateCalendar(){
+  const niche=document.getElementById('cal-niche').value.trim();
+  const month=document.getElementById('cal-month').value;
+  const freq=document.getElementById('cal-freq').value;
+  if(!niche){toast('⚠️','Enter a niche');return;}
+  const out=document.getElementById('calendar-output');
+  out.innerHTML='<div style="text-align:center;padding:20px"><div class="spinner"></div></div>';
+  try{
+    const prompt=`Create a detailed content calendar for "${niche}" niche.
+Month: ${month||'next month'}, ${freq} posts per week.
+For each post provide: date, title (SEO-optimized), target keyword, content type (article/video/infographic), brief description (1 sentence), estimated word count.
+Return as JSON array: [{"date":"YYYY-MM-DD","title":"...","keyword":"...","type":"...","desc":"...","words":1500}]`;
+    const raw=await callAI(prompt,'Return ONLY valid JSON array, no markdown.');
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    out.innerHTML=`<div class="panel animate-in">
+      <div class="panel-title">📅 Content Plan · ${esc(niche)} · ${data.length} posts</div>
+      <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.72rem">
+        <thead><tr style="border-bottom:2px solid var(--bo)">${['Date','Title','Keyword','Type','Words'].map(h=>`<th style="padding:8px 6px;text-align:left;color:var(--ac);font-family:var(--fm);font-size:.6rem;text-transform:uppercase">${h}</th>`).join('')}</tr></thead>
+        <tbody>${data.map((p,i)=>`<tr style="border-bottom:1px solid var(--bo);${i%2?'background:var(--gl)':''}">
+          <td style="padding:8px 6px;color:var(--tx3);font-family:var(--fm);white-space:nowrap">${esc(p.date||'')}</td>
+          <td style="padding:8px 6px;font-weight:600">${esc(p.title||'')}</td>
+          <td style="padding:8px 6px;color:var(--ac)"><span class="tag">${esc(p.keyword||'')}</span></td>
+          <td style="padding:8px 6px;color:var(--tx2)">${esc(p.type||'')}</td>
+          <td style="padding:8px 6px;color:var(--tx3);font-family:var(--fm)">${p.words||''}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      <button class="btn bsm" style="margin-top:10px" onclick="exportCalendarCSV(window._calData)">📥 Export CSV</button>
+    </div>`;
+    window._calData=data; playSuccess();
+  }catch(e){out.innerHTML=`<div class="panel"><div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div></div>`;}
+}
+function exportCalendarCSV(data){
+  if(!data)return;
+  const rows=data.map(p=>
+    [p.date,p.title,p.keyword,p.type,p.words,p.desc].map(v=>'"'+(String(v||'').replace(/"/g,'""'))+'"').join(',')
+  );
+  const csv='Date,Title,Keyword,Type,Words,Desc\r\n'+rows.join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='content-calendar.csv';a.click();
+  toast('📥','CSV exported');
+}
+
+// ── RANK TRACKER ──
+function addRankEntry(){
+  const kw=document.getElementById('rank-kw').value.trim();
+  const pos=parseInt(document.getElementById('rank-pos').value)||0;
+  const url=document.getElementById('rank-url').value.trim();
+  if(!kw||!pos){toast('⚠️','Keyword and position required');return;}
+  const cfg=S.config; if(!cfg.rankData)cfg.rankData=[];
+  const existing=cfg.rankData.find(r=>r.kw===kw);
+  if(existing){existing.history.push({date:now8601().slice(0,10),pos});existing.pos=pos;existing.url=url||existing.url;}
+  else{cfg.rankData.push({id:uid(),kw,url,pos,history:[{date:now8601().slice(0,10),pos}]});}
+  S.config=cfg; renderRankList();
+  document.getElementById('rank-kw').value='';document.getElementById('rank-pos').value='';
+  playSuccess(); toast('📈 Tracked',`${kw} @ #${pos}`);
+}
+function renderRankList(){
+  const el=document.getElementById('rank-list');if(!el)return;
+  const data=(S.config?.rankData||[]).sort((a,b)=>a.pos-b.pos);
+  if(!data.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--tx3);font-size:.8rem">No keywords tracked yet. Add one above.</div>';return;}
+  el.innerHTML=`<div class="panel animate-in">
+    <div class="panel-title">🎯 Tracked Keywords (${data.length})</div>
+    ${data.map(r=>{
+      const prev=r.history.length>1?r.history[r.history.length-2].pos:r.pos;
+      const diff=prev-r.pos; const arrow=diff>0?'↑':diff<0?'↓':'–';
+      const col=diff>0?'var(--ac)':diff<0?'var(--red)':'var(--tx3)';
+      return`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bo)">
+        <div style="font-family:var(--fm);font-size:1rem;font-weight:900;min-width:36px;color:${r.pos<=3?'var(--amber)':r.pos<=10?'var(--ac)':'var(--tx3)'}">#${r.pos}</div>
+        <div style="flex:1;overflow:hidden">
+          <div style="font-weight:600;font-size:.8rem">${esc(r.kw)}</div>
+          ${r.url?`<div style="font-size:.6rem;color:var(--tx3);font-family:var(--fm)">${esc(r.url)}</div>`:''}
+        </div>
+        <div style="font-family:var(--fm);font-size:.75rem;font-weight:700;color:${col}">${arrow}${Math.abs(diff)||''}</div>
+        <span style="font-size:.6rem;color:var(--tx3)">${r.history.length} checks</span>
+        <button onclick="deleteRank('${r.id}')" style="background:none;border:none;color:var(--tx3);cursor:pointer">🗑</button>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function deleteRank(id){const cfg=S.config;cfg.rankData=(cfg.rankData||[]).filter(r=>r.id!==id);S.config=cfg;renderRankList();}
+
+// ── BACKLINK ANALYZER ──
+async function analyzeBacklinks(){
+  const url=document.getElementById('bl-url').value.trim();
+  if(!url||!url.startsWith('http')){toast('⚠️','Enter a valid URL');return;}
+  const btn=document.getElementById('bl-btn'); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const out=document.getElementById('backlinks-output');
+  out.innerHTML='<div style="text-align:center;padding:20px"><div class="spinner"></div></div>';
+  try{
+    const prompt=`Analyze the backlink profile strategy for: ${url}
+    Provide a comprehensive analysis including:
+    1. Estimated domain authority factors
+    2. Ideal anchor text distribution (brand/exact/partial/generic percentages)
+    3. Top 5 link building opportunities for this type of site
+    4. Red flags to avoid (toxic link patterns)
+    5. Quick wins (3 actionable steps to get quality links this month)
+    Return as JSON: {"domainFactors":["..."],"anchorDist":{"brand":40,"exact":20,"partial":25,"generic":15},"opportunities":["..."],"redFlags":["..."],"quickWins":["..."]}`;
+    const raw=await callAI(prompt,'You are a link building expert. Return ONLY valid JSON.');
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    out.innerHTML=`<div class="panel animate-in">
+      <div class="panel-title">🔗 Backlink Strategy · ${esc(url)}</div>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div>
+          <div style="font-weight:700;font-size:.75rem;color:var(--ac);margin-bottom:6px">💪 Domain Authority Factors</div>
+          ${(data.domainFactors||[]).map(f=>`<div style="font-size:.72rem;padding:5px 8px;background:var(--gl);border-radius:var(--rsm);margin-bottom:4px;color:var(--tx)">${esc(f)}</div>`).join('')}
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:.75rem;color:var(--blue);margin-bottom:6px">📊 Anchor Text Distribution</div>
+          ${Object.entries(data.anchorDist||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:.72rem;padding:4px 0;border-bottom:1px solid var(--bo)"><span>${k}</span><span style="font-family:var(--fm);color:var(--ac)">${v}%</span></div>`).join('')}
+        </div>
+      </div>
+      ${data.opportunities?.length?`<div style="margin-bottom:12px"><div style="font-weight:700;font-size:.75rem;color:var(--amber);margin-bottom:6px">🎯 Link Building Opportunities</div>${data.opportunities.map(o=>`<div style="font-size:.72rem;padding:5px 8px;background:rgba(245,158,11,.08);border-left:3px solid var(--amber);border-radius:4px;margin-bottom:4px;color:var(--tx)">${esc(o)}</div>`).join('')}</div>`:''}
+      ${data.redFlags?.length?`<div style="margin-bottom:12px"><div style="font-weight:700;font-size:.75rem;color:var(--red);margin-bottom:6px">⚠️ Red Flags</div>${data.redFlags.map(f=>`<div style="font-size:.72rem;padding:5px 8px;background:rgba(239,68,68,.08);border-left:3px solid var(--red);border-radius:4px;margin-bottom:4px;color:var(--tx)">${esc(f)}</div>`).join('')}</div>`:''}
+      ${data.quickWins?.length?`<div><div style="font-weight:700;font-size:.75rem;color:var(--ac);margin-bottom:6px">⚡ Quick Wins This Month</div>${data.quickWins.map((w,i)=>`<div style="font-size:.72rem;padding:6px 10px;background:rgba(0,212,170,.08);border-left:3px solid var(--ac);border-radius:4px;margin-bottom:4px;color:var(--tx)"><strong>${i+1}.</strong> ${esc(w)}</div>`).join('')}</div>`:''}
+    </div>`;
+    playSuccess();
+  }catch(e){out.innerHTML=`<div class="panel"><div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div></div>`;}
+  btn.innerHTML='⚡ Analyze'; btn.disabled=false;
+}
+
+// ── ADSENSE CALCULATOR ──
+function calcAdSense(){
+  const pv=parseFloat(document.getElementById('as-pv')?.value)||0;
+  const rpm=parseFloat(document.getElementById('as-rpm')?.value)||0;
+  const ctr=parseFloat(document.getElementById('as-ctr')?.value)||0;
+  const cpc=parseFloat(document.getElementById('as-cpc')?.value)||0;
+  const growth=parseFloat(document.getElementById('as-growth')?.value)||0;
+  const el=document.getElementById('adsense-results'); if(!el)return;
+  if(!pv||!rpm){el.textContent='Enter metrics to see projections.';return;}
+  const monthly=pv*(rpm/1000);
+  const clicks=pv*(ctr/100);
+  const clickRev=clicks*cpc;
+  const total=monthly+clickRev;
+  let html=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+    <div class="stat-card"><div class="stat-num">€${monthly.toFixed(0)}</div><div class="stat-lbl">RPM Revenue/mo</div></div>
+    <div class="stat-card"><div class="stat-num">€${total.toFixed(0)}</div><div class="stat-lbl">Total/month</div></div>
+    <div class="stat-card"><div class="stat-num">€${(total*12).toFixed(0)}</div><div class="stat-lbl">Annual</div></div>
+    <div class="stat-card"><div class="stat-num">${Math.round(clicks).toLocaleString()}</div><div class="stat-lbl">Clicks/month</div></div>
+  </div>`;
+  if(growth>0){
+    html+=`<div style="font-weight:700;font-size:.72rem;color:var(--ac);margin-bottom:6px">📈 Growth Projections (${growth}%/mo)</div>`;
+    html+=`<table style="width:100%;font-size:.68rem;border-collapse:collapse">
+      <tr style="border-bottom:1px solid var(--bo)"><th style="padding:4px;text-align:left">Month</th><th style="padding:4px;text-align:right">Pageviews</th><th style="padding:4px;text-align:right">Revenue</th></tr>`;
+    let pvNow=pv;
+    for(let m=1;m<=6;m++){pvNow*=(1+growth/100);const rev=pvNow*(rpm/1000)+pvNow*(ctr/100)*cpc;html+=`<tr style="border-bottom:1px solid var(--bo)"><td style="padding:4px">Month ${m}</td><td style="padding:4px;text-align:right;font-family:var(--fm)">${Math.round(pvNow).toLocaleString()}</td><td style="padding:4px;text-align:right;font-family:var(--fm);color:var(--ac)">€${rev.toFixed(0)}</td></tr>`;}
+    html+='</table>';
+  }
+  el.innerHTML=html;
+}
+async function genAdSenseAdvice(){
+  const pv=document.getElementById('as-pv')?.value||'0';
+  const rpm=document.getElementById('as-rpm')?.value||'0';
+  const el=document.getElementById('adsense-tips');
+  el.innerHTML='<div class="spinner"></div>';
+  try{
+    const raw=await callAI(`Give 5 specific AdSense optimization tips for a site with ${pv} monthly pageviews and €${rpm} RPM. Return JSON array: ["tip1","tip2","tip3","tip4","tip5"]`,'Return ONLY JSON array.');
+    const tips=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    el.innerHTML=tips.map((t,i)=>`<div style="padding:5px 8px;background:rgba(0,212,170,.07);border-left:3px solid var(--ac);border-radius:4px;margin-bottom:5px"><strong>${i+1}.</strong> ${esc(t)}</div>`).join('');
+    playSuccess();
+  }catch(e){el.innerHTML=`<div style="color:var(--red);font-size:.75rem">❌ ${esc(e.message)}</div>`;}
+}
+
+// ── SCHEMA MANAGER ──
+async function generateSchema(){
+  const desc=document.getElementById('sm-desc').value.trim();
+  const type=document.getElementById('sm-type').value;
+  if(!desc){toast('⚠️','Describe the page');return;}
+  const btn=document.getElementById('sm-btn'); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
+  const out=document.getElementById('schema-output');
+  try{
+    const code=await callAI(`Generate complete JSON-LD schema of type "${type}" for: ${desc}
+Return ONLY the JSON-LD code, no explanation.`);
+    const clean=code.replace(/```json|```/g,'').trim();
+    out.innerHTML=`<div class="panel animate-in" style="position:relative">
+      <div style="position:absolute;top:10px;right:10px;display:flex;gap:4px">
+        <button class="btn bsm" onclick="navigator.clipboard.writeText(this.closest('.panel').querySelector('pre').textContent);toast('📋','Copied!')">📋 Copy</button>
+        <button class="btn bsm bp" onclick="saveSchema('${esc(type)}','${esc(desc.slice(0,40))}',this.closest('.panel').querySelector('pre').textContent)">💾 Save</button>
+      </div>
+      <pre style="font-family:var(--fm);font-size:.65rem;color:var(--ac);white-space:pre-wrap;overflow:auto;max-height:280px;margin-top:0">${esc(clean)}</pre>
+    </div>`;
+    playSuccess();
+  }catch(e){out.innerHTML=`<div class="panel"><div style="color:var(--red);font-size:.8rem">❌ ${esc(e.message)}</div></div>`;}
+  btn.innerHTML='⚡ Generate'; btn.disabled=false;
+}
+function saveSchema(type,name,code){
+  const cfg=S.config; if(!cfg.schemas)cfg.schemas=[];
+  cfg.schemas.push({id:uid(),type,name,code,created:now8601()}); S.config=cfg;
+  renderSchemaLibrary(); playSuccess(); toast('💾 Schema saved',type+' · '+name);
+}
+function renderSchemaLibrary(){
+  const el=document.getElementById('schema-library');if(!el)return;
+  const schemas=(S.config?.schemas||[]).slice().reverse();
+  if(!schemas.length){el.innerHTML='';return;}
+  el.innerHTML=`<div class="panel"><div class="panel-title">📚 Schema Library (${schemas.length})</div>`+
+    schemas.map(s=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bo)">
+      <div style="flex:1"><div style="font-weight:600;font-size:.78rem">${esc(s.type)}</div><div style="font-size:.62rem;color:var(--tx3)">${esc(s.name)} · ${(s.created||'').slice(0,10)}</div></div>
+      <button class="btn bsm" onclick="navigator.clipboard.writeText(atob('${btoa(s.code||'')}'));toast('📋','Copied!')">📋</button>
+      <button onclick="deleteSchema('${s.id}')" style="background:none;border:none;color:var(--tx3);cursor:pointer">🗑</button>
+    </div>`).join('')+'</div>';
+}
+function deleteSchema(id){const cfg=S.config;cfg.schemas=(cfg.schemas||[]).filter(s=>s.id!==id);S.config=cfg;renderSchemaLibrary();}
+
+// ── TROUBLESHOOTER ──
+function runTroubleshooter(){
+  const btn=document.getElementById('ts-run-btn');
+  const out=document.getElementById('troubleshooter-output');
+  if(btn){btn.textContent='⏳ Checking...';btn.disabled=true;}
+  setTimeout(()=>{
+    const checks=[];let score=100;
+    // Storage
+    let kb=0; try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);kb+=(localStorage.getItem(k)||'').length/1024;}}catch(e){}
+    const stoOk=kb<4500;
+    if(!stoOk)score-=15;
+    checks.push({ok:stoOk,label:'Local Storage',detail:`${kb.toFixed(1)} KB used ${stoOk?'(OK)':'— near limit'}`});
+    // API keys
+    const cfg=S.config||{};
+    const hasGroq=!!cfg.groqKey; const hasGemini=!!cfg.geminiKey;
+    if(!hasGroq&&!hasGemini){score-=20;}
+    checks.push({ok:hasGroq,label:'Groq API Key',detail:hasGroq?'Configured':'Not set — AI unavailable'});
+    checks.push({ok:hasGemini,label:'Gemini API Key',detail:hasGemini?'Configured':'Not set (optional)'});
+    // Notes
+    const notes=S.notes||[];
+    checks.push({ok:true,label:'Notes',detail:`${notes.length} saved`});
+    // Links
+    const links=S.links||[];
+    checks.push({ok:true,label:'Links',detail:`${links.length} saved`});
+    // Biblio
+    const biblio=S.biblio||[];
+    checks.push({ok:true,label:'Biblio Lab',detail:`${biblio.length} artifacts saved`});
+    // PWA
+    const swOk='serviceWorker' in navigator;
+    if(!swOk)score-=10;
+    checks.push({ok:swOk,label:'Service Worker (offline)',detail:swOk?'Supported':'Not available in this browser'});
+    // RSS
+    const rssFeeds=(cfg.rssFeeds||[]).filter(f=>f.active);
+    checks.push({ok:rssFeeds.length>0,label:'RSS Feeds',detail:`${rssFeeds.length} active feeds`});
+    // Lang
+    checks.push({ok:true,label:'Language',detail:`Current: ${curLang.toUpperCase()}`});
+    score=Math.max(0,Math.min(100,score));
+    const color=score>=80?'var(--ac)':score>=60?'var(--amber)':'var(--red)';
+    const suggestions=[];
+    if(!hasGroq&&!hasGemini) suggestions.push('Add a Groq API key (free at console.groq.com) to enable AI features.');
+    if(kb>4000) suggestions.push('Clean old artifacts or notes to free up localStorage.');
+    if(!swOk) suggestions.push('Use Chrome or Edge for full offline PWA support.');
+    if(!rssFeeds.length) suggestions.push('Enable at least one RSS feed in Settings for news.');
+    if(!suggestions.length) suggestions.push('Everything looks great! Your app is running perfectly.');
+    out.innerHTML=`
+      <div class="panel" style="text-align:center;margin-bottom:16px">
+        <div style="font-family:var(--fm);font-size:3rem;font-weight:900;color:${color}">${score}<span style="font-size:1rem">/100</span></div>
+        <div style="font-size:.65rem;color:var(--tx3);font-family:var(--fm)">App Health Score</div>
+      </div>
+      <div class="panel" style="margin-bottom:12px">
+        ${checks.map(ch=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bo)">
+          <span style="font-size:1rem;flex-shrink:0">${ch.ok?'✅':'⚠️'}</span>
+          <div><div style="font-weight:600;font-size:.78rem;color:var(--tx)">${esc(ch.label)}</div>
+          <div style="font-size:.65rem;color:var(--tx3)">${esc(ch.detail)}</div></div>
+        </div>`).join('')}
+      </div>
+      <div class="panel">
+        <div class="panel-title">💡 Suggestions</div>
+        ${suggestions.map(s=>`<div style="font-size:.75rem;color:var(--tx2);padding:6px 0;border-bottom:1px solid var(--bo)">→ ${esc(s)}</div>`).join('')}
+      </div>`;
+    if(btn){btn.textContent='🔄 Re-run';btn.disabled=false;}
+    playSuccess();
+  },600);
+}
+
+// ── MANUAL ──
+function renderManual(){
+  const el=document.getElementById('manual-content'); if(!el) return;
+  const sections=[
+    {icon:'📊',title:'Dashboard',desc:'Your control center. Shows live RSS news (if enabled), quick-access cards for all tools, and any Lab widgets you\u2019ve pinned. Use the search icon to find anything across the app.'},
+    {icon:'📝',title:'Notes & Folders',desc:'Create notes organized into folders. Click "New Folder" to organize by topic (e.g. "SEO Audits", "Clients"). Click any note card to open and edit. Notes support full text content.'},
+    {icon:'🔗',title:'Link Manager',desc:'Save any URL with a custom label. Paste the URL, give it a name, and click Add. All saved links appear in a clean list. Great for bookmarking competitor sites, tools, or research.'},
+    {icon:'📊',title:'360° Site Audit',desc:'Enter any website URL and the AI performs a full technical SEO audit. Scores: SEO (on-page optimization), Performance (speed/UX), AdSense readiness, and Content quality. Critical issues and improvement opportunities are listed.'},
+    {icon:'✍️',title:'Title & Meta Optimizer',desc:'Enter a topic or existing title and generate 5 high-CTR variations with SEO reasoning. Copy any title with one click. Change the language dropdown to generate in different languages.'},
+    {icon:'⚔️',title:'Competitor Clash',desc:'Enter your URL and your niche (e.g. "WordPress SEO"). The AI identifies competitive gaps vs industry giants, your strengths, and quick wins you can implement immediately.'},
+    {icon:'💎',title:'Elite Tools',desc:'Three tools: Schema Generator (creates JSON-LD markup for Google Rich Results), Voice Search Optimizer (generates conversational query variations for Siri/Alexa), and Cannibalization Checker (detects if two pages compete for the same keywords).'},
+    {icon:'📡',title:'RSS News',desc:'Live news from top SEO & tech sources. Filter by source using the chips at the top. Go to Settings → RSS to add your own feeds or enable/disable them. Toggle "Show RSS on Dashboard" to see headlines on the main page.'},
+    {icon:'🧪',title:'Lab (Admin only)',desc:'AI artifact generator. Type a prompt, choose the output type (HTML/JS/CSS), and generate code. Preview it inline. Click "📌 Add to Dashboard" to pin live widgets to your Dashboard. Use "📚 Save to Biblio" to save to your artifact library. The Manual tab lets you run custom code directly.'},
+    {icon:'📚',title:'Biblio Lab (Admin only)',desc:'Your artifact library inside Lab. Browse by category: SEO Tools, Widgets, Utilities, Templates. Preview any artifact in-frame, copy the code, or delete. All artifacts persist across sessions.'},
+    {icon:'📖',title:'History',desc:'The last 10 AI analyses you\u2019ve run (audits, title optimizations, competitor clashes). Each entry shows the type, title, and date. Tap any entry to review.'},
+    {icon:'⚙️',title:'Settings',desc:'Configure: AI API keys (Groq free / Gemini), active provider, Groq model, UI sounds, RSS feeds, Pomodoro timer (work/break durations, auto-start), Admin master key, Privacy policy, and data export/import.'},
+    {icon:'🍅',title:'Pomodoro Timer',desc:'Always visible in the top bar. Shows current time and Work/Break mode. Start/pause with ▶, reset with ↺. Configure durations in Settings → Pomodoro. Set short break (5 min), long break (15 min), and how many sessions before a long break.'},
+    {icon:'🤖',title:'AI Agent Chat',desc:'Click the green "AI Agent" button in the top bar. Chat with an SEO expert AI. Use voice input (🎤) for hands-free operation. The agent knows all app features and can explain any SEO concept. Requires an API key.'},
+    {icon:'🔧',title:'Troubleshooter',desc:'Runs a health check on your app: storage usage, API key status, PWA support, RSS feeds, and more. Gives a score out of 100 and actionable suggestions. Run it whenever something feels off.'},
+    {icon:'🔐',title:'Admin Mode',desc:'Activate Admin in Settings by importing the master key JSON file. This unlocks Lab, Biblio Lab, Troubleshooter, and 6 premium SEO tools. This unlocks: the Lab and Biblio Lab in the sidebar, the ability to nuke all data, and export backups. You can also import the key via JSON file.'},
+    {icon:'📲',title:'Install as PWA',desc:'This app works offline and can be installed on your phone or desktop. In Chrome: tap the install icon in the address bar, or use the browser menu → "Add to Home Screen". On iOS Safari: tap Share → "Add to Home Screen".'},
+  ];
+  el.innerHTML=sections.map((s,i)=>`
+    <details style="margin-bottom:8px;background:var(--bg2);border:1px solid var(--bo);border-radius:var(--r);overflow:hidden">
+      <summary style="padding:14px 16px;cursor:pointer;font-weight:700;font-size:.85rem;color:var(--tx);display:flex;align-items:center;gap:10px;list-style:none">
+        <span style="font-size:1.2rem;flex-shrink:0">${s.icon}</span>
+        <span>${s.title}</span>
+        <span style="margin-left:auto;font-size:.65rem;color:var(--tx3);font-family:var(--fm)">${i+1}/${sections.length}</span>
+      </summary>
+      <div style="padding:14px 16px;padding-top:0;font-size:.78rem;color:var(--tx2);line-height:1.7;border-top:1px solid var(--bo)">${esc(s.desc)}</div>
+    </details>`).join('');
+}
+
+// ── ADMIN ──
+const MASTER_KEY='ELITE-ADMIN-2026-JDV-X9K2';
+let adminUnlocked=false;
+function checkAdminKey(){
+  const val=document.getElementById('admin-key-inp').value.trim();
+  if(val===MASTER_KEY){
+    activateAdmin();
+  } else {
+    document.getElementById('admin-status').textContent='❌ Invalid key';
+    document.getElementById('admin-status').style.color='var(--red)';
+  }
+}
+function activateAdmin(){
+  adminUnlocked=true;
+  document.getElementById('admin-panel').style.display='block';
+  document.getElementById('admin-status').textContent='✅ Admin active';
+  document.getElementById('admin-status').style.color='var(--ac)';
+  document.getElementById('admin-badge').classList.add('visible');
+  // Show admin nav section
+  const adminNav=document.getElementById('admin-nav-section');
+  if(adminNav) adminNav.style.display='block';
+  const cfg=S.config; cfg.admin=true; S.config=cfg;
+  // Update lab button label
+  const labOn=cfg.labEnabled||false;
+  document.getElementById('lab-toggle-btn').textContent=labOn?'🧪 Disable Lab':'🧪 Enable Lab';
+  toast('🔐 Admin','Access granted — 6 new tools unlocked',2500); playSuccess();
+}
+function importAdminKeyJSON(input){
+  const file=input?.files?.[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      const key=d.key||d.adminKey||d.masterKey||d.password||d.admin_key||'';
+      if(key===MASTER_KEY){ document.getElementById('admin-key-inp').value=key; checkAdminKey(); }
+      else { document.getElementById('admin-status').textContent='❌ Invalid JSON key'; }
+    }catch{ document.getElementById('admin-status').textContent='❌ Invalid JSON'; }
+  };
+  reader.readAsText(file);
+}
+function toggleLabAccess(){
+  const cfg=S.config; cfg.labEnabled=!cfg.labEnabled; S.config=cfg;
+  document.getElementById('nav-lab').style.display=cfg.labEnabled?'flex':'none';
+  document.getElementById('lab-toggle-btn').textContent=cfg.labEnabled?'🧪 Disable Lab':'🧪 Enable Lab';
+  toast('🧪 Lab',cfg.labEnabled?'Lab enabled!':'Lab hidden'); playSuccess();
+}
+function nukeAll(){
+  if(!confirm('⚠️ DELETE ALL DATA? This cannot be undone!'))return;
+  ['elite_notes','elite_folders','elite_links','elite_history','elite_biblio','elite_config'].forEach(k=>localStorage.removeItem(k));
+  toast('💣 Wiped','All data deleted'); location.reload();
+}
+function exportBackup(){
+  const data={notes:S.notes,folders:S.folders,links:S.links,history:S.history,biblio:S.biblio,config:S.config,exported:now8601(),version:'ELITE-1.0'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=`elite-seo-backup-${now8601().slice(0,10)}.json`; a.click();
+  URL.revokeObjectURL(url); toast('📤 Exported','Backup downloaded');
+}
+
+// ── CUSTOM BUTTONS ──
+let cbShape='pill';
+function setCbShape(s){
+  cbShape=s;
+  document.getElementById('cb-shape').value=s;
+  ['pill','rect','circle'].forEach(x=>document.getElementById('cb-shape-'+x)?.classList.toggle('on',x===s));
+  previewCustomBtn();
+}
+function autoFillCustomBtn(){
+  const url=document.getElementById('cb-url').value.trim();
+  const titleEl=document.getElementById('cb-title');
+  if(url&&!titleEl.value){try{titleEl.value=new URL(url).hostname;}catch(e){}}
+  const emojiEl=document.getElementById('cb-emoji');
+  if(!emojiEl.value)emojiEl.value='🔗';
+  previewCustomBtn();
+}
+function previewCustomBtn(){
+  const title=document.getElementById('cb-title').value||'Button';
+  const emoji=document.getElementById('cb-emoji').value||'🔗';
+  const bg=document.getElementById('cb-bg').value;
+  const fg=document.getElementById('cb-fg').value;
+  const url=document.getElementById('cb-url').value||'#';
+  const radii={pill:'30px',rect:'8px',circle:'50%'};
+  const prev=document.getElementById('cb-preview');
+  if(prev)prev.innerHTML=`<a href="${esc(url)}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:${bg};color:${fg};padding:8px 18px;border-radius:${radii[cbShape]||'30px'};text-decoration:none;font-family:var(--fb);font-weight:700;font-size:.76rem">${emoji} ${esc(title)}</a>`;
+}
+function saveCustomBtn(){
+  const title=document.getElementById('cb-title').value.trim();
+  const url=document.getElementById('cb-url').value.trim();
+  if(!title||!url){toast('⚠️','Title and URL required');return;}
+  const cfg=S.config; if(!cfg.customBtns)cfg.customBtns=[];
+  cfg.customBtns.push({id:uid(),title,url,emoji:document.getElementById('cb-emoji').value||'🔗',
+    bg:document.getElementById('cb-bg').value,fg:document.getElementById('cb-fg').value,shape:cbShape});
+  S.config=cfg;
+  closeModal('modal-custom-btn');
+  // Reset form
+  ['cb-title','cb-url'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cb-emoji').value='';
+  renderCustomBtns(); playSuccess(); toast('✅ Button created',title);
+}
+function renderCustomBtns(){
+  const el=document.getElementById('custom-btns-display');if(!el)return;
+  const btns=S.config?.customBtns||[];
+  const radii={pill:'30px',rect:'8px',circle:'50%'};
+  if(!btns.length){el.innerHTML='<div style="font-size:.65rem;color:var(--tx3);padding:4px 0">No buttons yet.</div>';return;}
+  el.innerHTML=btns.map(b=>`<div style="display:inline-flex;align-items:center;gap:4px">
+    <a href="${esc(b.url)}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:${b.bg};color:${b.fg};padding:6px 14px;border-radius:${radii[b.shape]||'30px'};text-decoration:none;font-family:var(--fb);font-weight:700;font-size:.68rem">${b.emoji||'🔗'} ${esc(b.title)}</a>
+    <button onclick="deleteCustomBtn('${b.id}')" style="background:none;border:none;color:var(--tx3);cursor:pointer;font-size:.7rem;padding:0 3px" title="Delete">✕</button>
+  </div>`).join('');
+}
+function deleteCustomBtn(id){
+  const cfg=S.config; cfg.customBtns=(cfg.customBtns||[]).filter(b=>b.id!==id); S.config=cfg;
+  renderCustomBtns(); toast('🗑 Deleted','Button removed');
+}
+function importBackup(input){
+  const file=input?.files?.[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(d.notes) S.notes=d.notes; if(d.folders) S.folders=d.folders;
+      if(d.links) S.links=d.links; if(d.history) S.history=d.history;
+      if(d.biblio) S.biblio=d.biblio; if(d.config) S.config=d.config;
+      toast('📥 Imported','Data restored!'); playSuccess();
+    }catch{ toast('❌ Error','Invalid backup file'); }
+  };
+  reader.readAsText(file);
+}
+
+// ── SETTINGS INIT ──
+function savePomCfg(){
+  const work=parseInt(document.getElementById('pom-cfg-work').value)||25;
+  const brk=parseInt(document.getElementById('pom-cfg-brk').value)||5;
+  const longBrk=parseInt(document.getElementById('pom-cfg-longbrk').value)||15;
+  const sessions=parseInt(document.getElementById('pom-cfg-sessions').value)||4;
+  const autoStart=document.getElementById('pom-cfg-auto').checked;
+  pomCfg={work,brk,longBrk,sessions,autoStart};
+  const cfg=S.config; cfg.pomCfg=pomCfg; S.config=cfg;
+  pomReset();
+  const badge=document.getElementById('pom-cfg-saved');
+  badge.style.display='inline'; setTimeout(()=>badge.style.display='none',2000);
+  playSuccess(); toast('🍅 Pomodoro','Settings saved & timer reset');
+}
+function initSettings(){
+  const cfg=S.config;
+  document.getElementById('cfg-groq-key').value=cfg.groqKey||'';
+  document.getElementById('cfg-gemini-key').value=cfg.geminiKey||'';
+  document.getElementById('cfg-groq-model').value=cfg.groqModel||'llama-3.3-70b-versatile';
+  document.getElementById('snd-toggle').checked=soundOn;
+  document.getElementById('rss-dash-toggle').checked=!!(cfg.dashRSS);
+  setAIProvider(cfg.provider||'groq');
+  renderRSSFeedsList();
+  if(cfg.admin){ activateAdmin(); }
+  loadPomSettings();
+  renderCustomBtns();
+}
+function saveAPIKeys(){
+  const cfg=S.config;
+  cfg.groqKey=document.getElementById('cfg-groq-key').value.trim();
+  cfg.geminiKey=document.getElementById('cfg-gemini-key').value.trim();
+  cfg.groqModel=document.getElementById('cfg-groq-model').value;
+  S.config=cfg;
+  const badge=document.getElementById('keys-saved-badge');
+  badge.style.display='inline';
+  setTimeout(()=>badge.style.display='none',2500);
+  playSuccess(); toast('💾 Saved','API keys stored');
+}
+
+// ── MODAL HELPERS ──
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+// ── MOBILE SIDEBAR ──
+(function(){
+  const st=document.getElementById('sidebar-toggle');
+  if(window.innerWidth<=768&&st) st.style.display='flex';
+  window.addEventListener('resize',()=>{
+    if(window.innerWidth>768) document.getElementById('sidebar').classList.remove('open');
+  });
+})();
+
+// ── LAB → DASHBOARD ──
+function labAddToDashboard(){
+  if(!labCode){toast('⚠️','Generate or write code first');return;}
+  const title=prompt('Widget name for Dashboard:','My Widget');
+  if(!title)return;
+  const cfg=S.config; if(!cfg.dashWidgets) cfg.dashWidgets=[];
+  if(cfg.dashWidgets.length>=10){toast('⚠️','Max 10 dashboard widgets');return;}
+  cfg.dashWidgets.push({id:uid(),title,code:labCode,type:labType,created:now8601()});
+  S.config=cfg;
+  renderDashWidgets();
+  playSuccess(); toast('📌 Added to Dashboard',title);
+}
+function renderDashWidgets(){
+  const el=document.getElementById('dash-lab-widgets'); if(!el) return;
+  const widgets=(S.config?.dashWidgets||[]);
+  if(!widgets.length){el.style.display='none';return;}
+  el.style.display='block';
+  const wrap=document.createElement('div');
+  const hdr=document.createElement('div');
+  hdr.className='panel-title';hdr.style.marginBottom='10px';
+  hdr.textContent='📌 Dashboard Widgets ('+widgets.length+'/10)';
+  wrap.appendChild(hdr);
+  widgets.forEach(function(w){
+    const card=document.createElement('div');
+    card.style.cssText='background:var(--bg3);border:1px solid var(--bo);border-radius:var(--r);overflow:hidden;margin-bottom:10px';
+    const bar=document.createElement('div');
+    bar.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--bo)';
+    const lbl=document.createElement('span');
+    lbl.style.cssText='font-size:.76rem;font-weight:700;color:var(--tx)';
+    lbl.textContent=w.title;
+    const delBtn=document.createElement('button');
+    delBtn.style.cssText='background:none;border:none;color:var(--tx3);cursor:pointer;font-size:.75rem';
+    delBtn.textContent='🗑';
+    delBtn.onclick=(function(wid){return function(){removeDashWidget(wid);};})(w.id);
+    bar.appendChild(lbl);bar.appendChild(delBtn);
+    const iframe=document.createElement('iframe');
+    iframe.setAttribute('sandbox','allow-scripts allow-same-origin');
+    iframe.style.cssText='width:100%;height:220px;border:none;background:#fff';
+    iframe.srcdoc=w.code;
+    card.appendChild(bar);card.appendChild(iframe);
+    wrap.appendChild(card);
+  });
+  el.innerHTML='';el.appendChild(wrap);
+}
+function removeDashWidget(id){
+  const cfg=S.config; cfg.dashWidgets=(cfg.dashWidgets||[]).filter(w=>w.id!==id); S.config=cfg;
+  renderDashWidgets(); toast('🗑 Removed','Widget removed from dashboard');
+}
+
+// ── BOOT ──
+(function boot(){
+  const cfg=S.config;
+  setTheme(cfg.theme||'dark');
+  setLang(cfg.lang||'es');
+  // Init sidebar theme chips
+  const th=cfg.theme||'dark';
+  ['dark','light','digital'].forEach(x=>{
+    const sb=document.getElementById('sb-th-'+x);
+    if(sb) sb.classList.toggle('on',x===th);
+  });
+  soundOn=cfg.sound!==false;
+  if(cfg.pomCfg){pomCfg={...pomCfg,...cfg.pomCfg};pomLeft=pomCfg.work*60;pomUpdate();}
+  document.getElementById('snd-toggle')&&(document.getElementById('snd-toggle').checked=soundOn);
+  if(cfg.labEnabled) document.getElementById('nav-lab').style.display='flex';
+  if(cfg.admin){
+    const an=document.getElementById('admin-nav-section');
+    if(an) an.style.display='block';
+  }
+  setAIProvider(cfg.provider||'groq');
+  // Apply translations
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n'); const v=t(k); if(v!==k)el.textContent=v;
+  });
+  document.getElementById('agent-btn-label').textContent=t('agent_btn');
+  renderDashWidgets();
+})();
+
+// ── PWA: Register external SW + Manifest ──
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
